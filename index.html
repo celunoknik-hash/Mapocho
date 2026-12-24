@@ -157,7 +157,10 @@ header>div:last-child{flex-wrap:wrap;gap:5px}
 header button{padding:6px 9px}
 }
 @media(max-width:370px){#mapTools>div:last-child{grid-template-columns:1fr 1fr 36px 48px 36px}#shortControls{padding:7px}#shortControls>div:first-child{gap:4px}#shortControls button{padding-inline:6px}}
-</style></head>
+</style><link rel="stylesheet" href="./prensa/video.css">
+  <link rel="canonical" href="https://valoraweb.cl/webcreadas/mapocho/">
+  <script defer src="./prensa/video.js"></script>
+</head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-4">
 
@@ -204,6 +207,7 @@ header button{padding:6px 9px}
       <button data-tab="map" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-red-500 text-red-500">
         Mapa y Simulación
       </button>
+      <button data-tab="video" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Video y análisis</button>
       <button data-tab="charts" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
         Análisis y Gráficos
       </button>
@@ -217,6 +221,44 @@ header button{padding:6px 9px}
         Cronología 2025–2026
       </button>
     </nav>
+
+    <section id="tab-video" class="tab-panel hidden" aria-labelledby="press-title">
+      <div class="press-head">
+        <div><p class="press-label">SENAPRED · 20 DIC 2026</p>
+        <h2 id="press-title">La pregunta sobre el agua del Mapocho</h2></div>
+        <a href="https://www.youtube.com/watch?v=Tj19apqkyMI" target="_blank" rel="noopener noreferrer">Conferencia completa · 35:43 ↗</a>
+      </div>
+      <div class="press-layout">
+        <div class="press-player">
+          <video id="press-video" controls playsinline preload="none" poster="./prensa/portada.jpg" aria-label="Dos minutos de la conferencia de SENAPRED">
+            <source src="./prensa/conferencia.mp4" type="video/mp4">
+          </video>
+          <div class="press-caption" aria-live="polite">
+            <time id="press-clock">26:50</time><div><h3 id="press-event"></h3><p id="press-note"></p></div>
+          </div>
+        </div>
+        <aside class="press-scenes" aria-label="Capítulos">
+          <h3>Momentos de la conferencia</h3>
+          <div id="press-chapters"></div>
+          <p>Los tiempos corresponden a la transmisión original. El fragmento dura dos minutos.</p>
+        </aside>
+      </div>
+      <div class="press-data">
+        <div><p class="press-label">ANÁLISIS EXPLORATORIO</p>
+          <h3>¿Qué se puede medir en el video?</h3>
+          <p>La pausa entre la pregunta y la respuesta dura unos 17 segundos. Se oyen conversaciones en voz baja y se observan giros de cabeza.</p>
+          <p>Cuatro métodos analizaron pequeñas variaciones de color en el rostro de la mujer del atril. Sus resultados difieren. <strong>La grabación no permite confirmar el pulso ni determinar si alguien sentía estrés o ansiedad.</strong></p>
+          <details><summary>Cómo se hizo la comparación</summary><p>Se analizaron doce intervalos de ocho segundos. POS y CHROM combinan canales de color. PhysNet y PhysFormer usan redes neuronales. Cada barra indica la frecuencia dominante de la señal, en ciclos por minuto. El porcentaje de cobertura indica cuántas muestras de color estaban disponibles antes de interpolar los huecos.</p><p>El movimiento y la compresión pueden producir picos similares en varios métodos. En la pausa se interrumpe el seguimiento. No se contó con un sensor cardíaco de referencia.</p></details>
+        </div>
+        <div class="press-plot">
+          <label for="press-window">Comparar señales por intervalo</label>
+          <select id="press-window"></select>
+          <div class="press-key"><span>Ciclos por minuto</span><span id="press-coverage"></span></div>
+          <div id="press-bars"></div>
+          <p id="press-status"></p>
+        </div>
+      </div>
+    </section>
 
     <!-- TAB 1: MAPA Y SIMULACION -->
     <section id="tab-map" class="tab-panel space-y-3">
@@ -309,7 +351,7 @@ header button{padding:6px 9px}
           </div>
 
           <!-- Interactive SVG Basin Map -->
-          <div class="relative w-full overflow-hidden" style="background: var(--content);" id="mapContainer">
+          <div class="relative w-full overflow-hidden" id="mapContainer">
             <!-- Hover Tooltip -->
             <div id="mapTooltip" class="pointer-events-none hidden absolute z-20 px-2.5 py-1.5 rounded-lg text-xs shadow-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] max-w-xs">
               <div class="font-bold" id="ttTitle"></div>
@@ -359,7 +401,7 @@ header button{padding:6px 9px}
                 </g>
 
                 <!-- Schematic Background Geography Zones (shown when Satellite is OFF) -->
-                <g id="schematicBaseLayer" style="display:none">
+                <g id="schematicBaseLayer" display="none">
                   <rect x="0" y="0" width="1160" height="650" fill="transparent" />
                   <!-- Cordillera de los Andes band (East) -->
                   <path d="M 880,0 C 860,120 875,245 848,385 C 822,495 838,575 828,650 L 1160,650 L 1160,0 Z" fill="url(#gradAndes)" />
@@ -696,7 +738,7 @@ header button{padding:6px 9px}
                 <span class="font-mono font-semibold tabular-nums" id="simKm">0 / 110 km</span>
               </div>
               <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
-                <div id="simBar" class="h-full bg-gradient-to-r from-red-500 to-red-700 transition-all duration-100" style="width: 0%"></div>
+                <div id="simBar" class="h-full bg-gradient-to-r from-red-500 to-red-700 transition-all duration-100"></div>
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
@@ -809,15 +851,15 @@ header button{padding:6px 9px}
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
             <div class="flex justify-between font-semibold"><span>Especies nativas</span><span class="tabular-nums text-emerald-500">57 (68,7%)</span></div>
-            <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="h-full bg-emerald-500" style="width:68.7%"></div></div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="h-full bg-emerald-500" data-ratio="0"></div></div>
           </div>
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
             <div class="flex justify-between font-semibold"><span>Especies exóticas</span><span class="tabular-nums text-amber-500">16 (19,3%)</span></div>
-            <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="h-full bg-amber-500" style="width:19.3%"></div></div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="h-full bg-amber-500" data-ratio="1"></div></div>
           </div>
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
             <div class="flex justify-between font-semibold"><span>Especies endémicas</span><span class="tabular-nums text-red-500">8 (9,6%)</span></div>
-            <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="h-full bg-red-500" style="width:9.6%"></div></div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="h-full bg-red-500" data-ratio="2"></div></div>
           </div>
         </div>
       </div>
@@ -1984,7 +2026,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&frame.classList.con
     document.getElementById('btnToggleSat').addEventListener('click', (e) => {
       satMode = !satMode;
       document.getElementById('satBaseLayer').style.display = satMode ? '' : 'none';
-      document.getElementById('schematicBaseLayer').style.display = satMode ? 'none' : '';
+      document.getElementById('schematicBaseLayer').setAttribute('display', satMode ? 'none' : 'inline');
       svgEl.classList.toggle('sat-active', satMode);
       e.target.textContent = satMode ? 'Satelital: ON' : 'Satelital: OFF';
       e.target.className = satMode
