@@ -136,6 +136,9 @@
     return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
   };
   function seek(time) {
+    if (matchMedia('(max-width: 820px)').matches) {
+      player.scrollIntoView({block: 'nearest'});
+    }
     player.currentTime = time;
     render(time);
     player.play().catch(() => { /* Los controles nativos permiten reanudar. */ });
