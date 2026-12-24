@@ -157,10 +157,11 @@ header>div:last-child{flex-wrap:wrap;gap:5px}
 header button{padding:6px 9px}
 }
 @media(max-width:370px){#mapTools>div:last-child{grid-template-columns:1fr 1fr 36px 48px 36px}#shortControls{padding:7px}#shortControls>div:first-child{gap:4px}#shortControls button{padding-inline:6px}}
-</style><link rel="stylesheet" href="./prensa/video.css">
+</style><link rel="stylesheet" href="./prensa/video.css?v=2">
   <link rel="icon" href="./prensa/rio.svg" type="image/svg+xml">
   <link rel="canonical" href="https://valoraweb.cl/webcreadas/mapocho/">
-  <script defer src="./prensa/video.js"></script>
+  <script defer src="./prensa/datos.js"></script>
+  <script defer src="./prensa/video.js?v=2"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-4">
@@ -225,31 +226,50 @@ header button{padding:6px 9px}
 
     <section id="tab-video" class="tab-panel hidden" aria-labelledby="press-title">
       <div class="press-head">
-        <div><p class="press-label">SENAPRED · 20 DIC 2026</p>
+        <div><p class="press-label">CONFERENCIA · 20 DIC 2026</p>
         <h2 id="press-title">La pregunta sobre el agua del Mapocho</h2></div>
         <a href="https://www.youtube.com/watch?v=Tj19apqkyMI" target="_blank" rel="noopener noreferrer">Conferencia completa · 35:43 ↗</a>
       </div>
+      <div class="press-tools">
+        <div id="press-sources" aria-label="Fuente de video">
+          <button id="press-sen">SENAPRED · Atril</button><button id="press-chv">CHV · 9 personas</button>
+        </div>
+        <a id="press-origin" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=Tj19apqkyMI">Ver fuente original ↗</a>
+      </div>
       <div class="press-layout">
         <div class="press-player">
-          <video id="press-video" controls playsinline preload="none" poster="./prensa/portada.jpg" aria-label="Dos minutos de la conferencia de SENAPRED">
-            <source src="./prensa/conferencia.mp4" type="video/mp4">
-          </video>
-          <div class="press-caption" aria-live="polite">
-            <time id="press-clock">26:50</time><div><h3 id="press-event"></h3><p id="press-note"></p></div>
+          <div id="press-stage">
+            <video id="press-video" controls playsinline preload="none" poster="./prensa/portada.jpg" aria-label="Conferencia de prensa del 20 de diciembre"></video>
+            <div id="press-boxes"></div>
+          </div>
+          <div class="press-caption">
+            <time id="press-clock"></time><div><h3 id="press-event"></h3><p id="press-note"></p></div>
           </div>
         </div>
-        <aside class="press-scenes" aria-label="Capítulos">
-          <h3>Momentos de la conferencia</h3>
-          <div id="press-chapters"></div>
-          <p>Los tiempos corresponden a la transmisión original. El fragmento dura dos minutos.</p>
+        <aside class="press-scenes" aria-label="Análisis por persona">
+          <p class="press-label">SELECCIONA UNA PERSONA</p>
+          <div id="press-people"></div>
+          <h3 id="press-name"></h3>
+          <p id="press-tracking"></p>
+          <div id="press-reading"><div><b>Pulso estimado</b><strong id="press-pulse"></strong></div><p id="press-quality"></p></div>
+          <div id="press-traces"></div>
+          <p class="press-help">Selecciona una curva para ir al instante correspondiente. Los huecos indican falta de datos.</p>
         </aside>
       </div>
+      <section class="press-periods">
+        <h3 id="press-period-title"></h3>
+        <div id="press-chapters"></div>
+        <p id="press-explain"></p>
+      </section>
       <div class="press-data">
         <div><p class="press-label">ANÁLISIS EXPLORATORIO</p>
-          <h3>¿Qué se puede medir en el video?</h3>
-          <p>La pausa entre la pregunta y la respuesta dura unos 17 segundos. Se oyen conversaciones en voz baja y se observan giros de cabeza.</p>
-          <p>Cuatro métodos analizaron pequeñas variaciones de color en el rostro de la mujer del atril. Sus resultados difieren. <strong>La grabación no permite confirmar el pulso ni determinar si alguien sentía estrés o ansiedad.</strong></p>
-          <details><summary>Cómo se hizo la comparación</summary><p>Se analizaron doce intervalos de ocho segundos. POS y CHROM combinan canales de color. PhysNet y PhysFormer usan redes neuronales. Cada barra indica la frecuencia dominante de la señal, en ciclos por minuto. El porcentaje de cobertura indica cuántas muestras de color estaban disponibles antes de interpolar los huecos.</p><p>El movimiento y la compresión pueden producir picos similares en varios métodos. En la pausa se interrumpe el seguimiento. No se contó con un sensor cardíaco de referencia.</p></details>
+          <h3>Cómo interpretar las estimaciones</h3>
+          <p>Las cifras en latidos por minuto (lpm) son candidatos de baja confianza para intervalos de ocho segundos. No son lecturas instantáneas. <strong>El video no permite confirmar el pulso ni determinar estrés, ansiedad o nerviosismo.</strong></p>
+          <p id="press-compare"></p>
+          <details><summary>Seguimiento facial y criterios de selección</summary>
+          <p>Los recuadros indican detecciones a 10 muestras por segundo. Puede haber errores cuando dos caras se cruzan o quedan ocultas. MediaPipe estima el cierre bilateral de ojos, la apertura mandibular y la elevación interna de las cejas con coeficientes de 0 a 1. El giro relativo usa la posición horizontal de la nariz respecto a los ojos. Un valor positivo apunta a la derecha de la imagen. En CHV, OpenFace aporta además una estimación de la rotación en grados a 5 muestras por segundo.</p>
+          <p>POS, CHROM, PhysNet y PhysFormer analizan la señal de la imagen. Las barras muestran ciclos por minuto. Para proponer un pulso se requiere al menos un 90 % de cobertura, tres o cuatro picos dentro de un margen total de 10 ciclos/min y una zona facial a 10 ciclos/min o menos de la mediana. Cada método incluido debe concentrar al menos el 15 % de la potencia de banda a ±6 ciclos/min de su pico. Se descartan los extremos de 45 y 180. Se redondea la mediana del grupo más numeroso.</p>
+          <p>La cobertura es la proporción de muestras disponibles antes de la interpolación. Algunos intervalos se solapan. Los algoritmos pueden coincidir por movimiento o compresión y no hubo sensor cardíaco de referencia. El pico de 149 ciclos/min de C en la pausa se excluyó por posible artefacto.</p></details>
         </div>
         <div class="press-plot">
           <label for="press-window">Comparar señales por intervalo</label>
