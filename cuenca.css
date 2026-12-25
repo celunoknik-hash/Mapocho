@@ -84,3 +84,9 @@ body>div.max-w-7xl{padding-top:4px}
 .back-valora:hover,.back-valora:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .back-valora:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .back-valora+header[class]{margin-top:4px}
+
+#openArchive{color:#06594f;min-height:42px;padding:6px 12px;text-decoration:underline;text-underline-offset:4px;border-radius:4px}
+#openArchive:hover,#openArchive:focus-visible{background:#c6e2dc;outline:2px solid #086457}
+#timelineList a{display:inline-block;font-size:13px;margin-top:6px;text-underline-offset:3px;overflow-wrap:anywhere}
+#timelineList .text-xs{line-height:1.55}
+@media(max-width:600px){#timelineList>div.flex{display:block;padding-top:14px;border-top:1px solid var(--border)}#timelineList>div.flex>div:first-child{text-align:left;width:auto;margin-bottom:5px}#timelineList>div.flex>div:nth-child(2){display:none}}
