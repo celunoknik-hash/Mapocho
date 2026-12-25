@@ -157,11 +157,12 @@ header>div:last-child{flex-wrap:wrap;gap:5px}
 header button{padding:6px 9px}
 }
 @media(max-width:370px){#mapTools>div:last-child{grid-template-columns:1fr 1fr 36px 48px 36px}#shortControls{padding:7px}#shortControls>div:first-child{gap:4px}#shortControls button{padding-inline:6px}}
-</style><link rel="stylesheet" href="./prensa/video.css?v=2">
+</style><link rel="stylesheet" href="./prensa/video.css?v=3">
   <link rel="icon" href="./prensa/rio.svg" type="image/svg+xml">
   <link rel="canonical" href="https://valoraweb.cl/webcreadas/mapocho/">
   <script defer src="./prensa/datos.js"></script>
-  <script defer src="./prensa/video.js?v=2"></script>
+  <script defer src="./prensa/cruce.js"></script>
+  <script defer src="./prensa/video.js?v=3"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-4">
@@ -242,7 +243,7 @@ header button{padding:6px 9px}
             <video id="press-video" controls playsinline preload="none" poster="./prensa/portada.jpg" aria-label="Conferencia de prensa del 20 de diciembre"></video>
             <div id="press-boxes"></div>
           </div>
-          <div class="press-caption">
+          <button id="press-swap" hidden></button><div class="press-caption">
             <time id="press-clock"></time><div><h3 id="press-event"></h3><p id="press-note"></p></div>
           </div>
         </div>
@@ -251,7 +252,8 @@ header button{padding:6px 9px}
           <div id="press-people"></div>
           <h3 id="press-name"></h3>
           <p id="press-tracking"></p>
-          <div id="press-reading"><div><b>Pulso estimado</b><strong id="press-pulse"></strong></div><p id="press-quality"></p></div>
+          <div class="press-motion">Movimiento de cabeza · 2 s <b id="press-movement"></b></div>
+          <div id="press-reading"><div><b>Pulso de esta toma</b><strong id="press-pulse"></strong></div><p id="press-quality"></p><p id="press-joint" hidden></p></div>
           <div id="press-traces"></div>
           <p class="press-help">Selecciona una curva para ir al instante correspondiente. Los huecos indican falta de datos.</p>
         </aside>
@@ -261,10 +263,25 @@ header button{padding:6px 9px}
         <div id="press-chapters"></div>
         <p id="press-explain"></p>
       </section>
+            <section class="press-periods" id="press-match">
+        <p class="press-label">SENAPRED + CHV · PRUEBA EXPERIMENTAL</p>
+        <h3 id="press-match-title"></h3>
+        <p id="press-match-summary"></p>
+        <p id="press-pause-note">Pausa de unos 17 segundos · Sin estimación. En los primeros ocho segundos, los giros dificultan el seguimiento. El muestreo manual de frente y mejilla da 100 ciclos/min en SENAPRED y 60 a 61 en CHV. Después, el pelo oculta el rostro durante gran parte del tramo. No se prolonga la cifra de la pregunta.</p>
+        <p>Selecciona un intervalo para reproducirlo. Las dos columnas centrales indican picos de color de POS y CHROM en ciclos/min. La última muestra posibles pulsaciones, sin validación cardíaca.</p>
+        <div class="press-table"><table><thead><tr><th>Tiempo en CHV</th><th>SENAPRED</th><th>CHV</th><th>Estimación</th></tr></thead><tbody id="press-match-body"></tbody></table></div>
+        <p>* El tramo común de la pregunta va del segundo 1 al 23 de CHV. El recorte de SENAPRED empieza 40 segundos antes. La cobertura expresa disponibilidad de muestras, no precisión.</p>
+        <details><summary>Cómo se compararon las dos cámaras</summary>
+          <p>Se alineó el audio de ambas grabaciones. Se compararon POS y CHROM en cada toma. Se exige al menos un 90 % de cobertura por cámara y tres de los cuatro picos en un margen total de 10 ciclos/min, con al menos el 15 % de potencia a ±6 ciclos/min en cada pico incluido. Una región de cada cámara debe quedar a 10 ciclos/min o menos de la mediana. Se excluyen los extremos de búsqueda y se redondea la mediana del grupo más numeroso.</p>
+          <p>Estos criterios son exploratorios. Los dos métodos de cada cámara comparten la misma señal. Los gestos, la iluminación y la compresión pueden generar coincidencias. Las ventanas se solapan. Los cálculos por cámara del panel superior se conservan por separado.</p>
+          <p>El indicador de movimiento de cabeza compara los cambios absolutos del giro relativo en los dos segundos previos con el historial de esa persona en esa toma. Los tercios inferior, central y superior se indican como bajo, medio y alto. Con menos de 15 pares válidos se muestra N/D. Este indicador no mide estrés ni emociones.</p>
+        </details>
+      </section>
+
       <div class="press-data">
         <div><p class="press-label">ANÁLISIS EXPLORATORIO</p>
           <h3>Cómo interpretar las estimaciones</h3>
-          <p>Las cifras en latidos por minuto (lpm) son candidatos de baja confianza para intervalos de ocho segundos. No son lecturas instantáneas. <strong>El video no permite confirmar el pulso ni determinar estrés, ansiedad o nerviosismo.</strong></p>
+          <p>Las cifras en latidos por minuto (lpm) de cada cámara corresponden a intervalos de ocho segundos. La comparación de cámaras incluye además un tramo de 22 segundos. Son candidatos de baja o muy baja confianza. <strong>El video no permite confirmar el pulso ni determinar estrés, ansiedad o nerviosismo.</strong></p>
           <p id="press-compare"></p>
           <details><summary>Seguimiento facial y criterios de selección</summary>
           <p>Los recuadros indican detecciones a 10 muestras por segundo. Puede haber errores cuando dos caras se cruzan o quedan ocultas. MediaPipe estima el cierre bilateral de ojos, la apertura mandibular y la elevación interna de las cejas con coeficientes de 0 a 1. El giro relativo usa la posición horizontal de la nariz respecto a los ojos. Un valor positivo apunta a la derecha de la imagen. En CHV, OpenFace aporta además una estimación de la rotación en grados a 5 muestras por segundo.</p>

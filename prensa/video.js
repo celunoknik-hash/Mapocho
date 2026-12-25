@@ -78,12 +78,90 @@
       byId('traces').append(b);
     });
   }
+  const match = () => window.mapochoMatch[letters[person]];
+  const relative = seconds => seconds - (official ? 40 : 0);
+  const secondsLabel = n => n.toLocaleString('es-CL') + ' s';
+  function buildComparison() {
+    const rows=match();
+    const primary=rows[0];
+    const title=byId('match-title');
+    title.textContent=letters[person]+' · '+names[person]+' · Comparación de cámaras';
+    byId('match-summary').textContent=person===1?
+      'Pregunta · ≈84 lpm en 22 segundos, confianza muy baja. El resultado se mantiene al quitar un segundo de cada extremo, pero desaparece al quitar dos. Ninguno de los tramos cortos lo confirma.':
+      primary.pulse?'Pregunta · ≈'+primary.pulse+' lpm en 22 segundos, confianza muy baja. Revisa los intervalos más cortos para ver cómo cambia el resultado.':
+      'Pregunta · Sin estimación conjunta para los 22 segundos. La tabla permite revisar si hubo coincidencias más breves.';
+    byId('pause-note').hidden=person!==1;
+    const body=byId('match-body');
+    body.replaceChildren();
+    rows.forEach((r,i)=>{
+      const tr=document.createElement('tr');
+      const label=i===0?'Tramo común*':i<4?'Pregunta':'Pausa';
+      const name=label+' · '+r.start+' a '+secondsLabel(r.end);
+      const jump=button('Ver '+name,()=>review(r.start+(official?40:0)));
+      jump.textContent=name;
+      tr.insertCell().append(jump);
+      for (const view of [r.sen,r.chv]) {
+        const cell=tr.insertCell();
+        cell.textContent=view.hz?view.hz.join(' / '):'N/D';
+        const small=document.createElement('small');
+        small.textContent='Cobertura '+view.cov.toLocaleString('es-CL')+' %';
+        cell.append(small);
+      }
+      const result=tr.insertCell();
+      result.textContent=r.pulse?'≈'+r.pulse+' lpm':'N/D';
+      const why=document.createElement('small');
+      why.textContent=r.pulse?'Muy baja':!r.sen.hz||!r.chv.hz?'Falta señal':'Sin acuerdo';
+      result.append(why);
+      body.append(tr);
+    });
+    // Percentiles of the absolute yaw-proxy changes over the last two seconds.
+    const change=track.map((r,j)=>{
+      if(r?.[7]==null || j<19)return null;
+      let count=0,sum=0;
+      for(let k=j-18;k<=j;k++){
+        const a=track[k-1]?.[7], b=track[k]?.[7];
+        if(a!=null&&b!=null){count++;sum+=Math.abs(a-b)}
+      }
+      return count>=15?sum/count:null;
+    });
+    const valid=change.filter(v=>v!==null).sort((a,b)=>a-b);
+    movement=change.map(n=>n===null||valid.length<30?'N/D':n<=valid[Math.floor(valid.length/3)]?'Bajo':n<=valid[Math.floor(2*valid.length/3)]?'Medio':'Alto');
+  }
+  let movement=[];
+  function displayMatch(t,j) {
+    const s=relative(t),rows=match();
+    const inQuestion=s>=1&&s<23;
+    const active=rows.findLastIndex(r=>r.start<=s&&s<r.end);
+    const full=inQuestion?rows[0]:null;
+    const local=rows[active];
+    const estimate=full?.pulse?full:local;
+    const output=byId('joint');
+    output.hidden=active<0;
+    if(active>=0){
+      output.textContent=estimate.pulse?'Ambas cámaras · ≈'+estimate.pulse+' lpm · confianza muy baja ('+estimate.start+' a '+secondsLabel(estimate.end)+' de CHV)':
+        'Ambas cámaras · '+(estimate.chv.hz&&estimate.sen.hz?'sin acuerdo':'señal insuficiente');
+    }
+    const swap=byId('swap');
+    swap.hidden=person!==1||s<0||s>=57;
+    swap.textContent=official?'Mismo instante en CHV':'Mismo instante en SENAPRED';
+    byId('movement').textContent=movement[j]??'N/D';
+    Array.from(byId('match-body').rows).forEach((tr,k)=>tr.classList.toggle('is-now',active===k));
+  }
+  byId('swap').onclick=()=>{
+    const s=relative(player.currentTime);
+    const playing=!player.paused;
+    choose(!official,1,official?s:s+40);
+    if(playing)player.play().catch(()=>{});
+  };
+
   function chapterList() {
     const section=byId('chapters');
     section.replaceChildren();
     const entries=official?chapters.map(([start,title],i)=>{
       const group=samples.filter(r=>phase(r.start)===i);
       const hit=group.find(r=>r.pulse);
+      if(i===1&&match()[0].pulse)return {start:41,title,hit:match()[0],info:'Ambas cámaras · confianza muy baja'};
+      if(i===2)return {start,title,info:'Sin acuerdo entre cámaras'};
       return {start:hit?.start??group[0]?.start??start,title,hit,
         info:group.length?(hit?'1 de '+group.length+' intervalos':'Sin estimación en '+group.length+' intervalos'):'Seguimiento interrumpido'};
     }):samples.map(r=>({start:r.start,title:phase(r.start)===1?'Pregunta':chapters[phase(r.start)][1],hit:r.pulse?r:null,
@@ -96,7 +174,7 @@
     });
     byId('period-title').textContent=(official?'Etapas de la conferencia':'Intervalos de CHV')+' · '+names[person];
     byId('explain').textContent=official?
-      'Confianza baja. Cada cifra corresponde a un único intervalo de ocho segundos. Elige una etapa para revisar su candidato o el primer tramo disponible. Los tiempos son los de SENAPRED.':
+      'La estimación de la pregunta combina 22 segundos de ambas cámaras y tiene confianza muy baja. Las otras cifras usan ocho segundos de SENAPRED y tienen confianza baja. Elige una etapa para revisar su candidato o el primer tramo disponible. Los tiempos son los de SENAPRED.':
       'Tiempos del recorte de CHV. La pregunta comienza antes de que se vea el grupo. Selecciona B para consultar el tramo previo de SENAPRED.';
   }
   function choose(source,i,t) {
@@ -124,10 +202,11 @@
     picker.replaceChildren(new Option('Fuera de los intervalos analizados',''));
     picker.options[0].disabled=true;
     samples.forEach((r,k)=>picker.add(new Option(interval(r)+(r.pulse?' · ≈'+r.pulse+' lpm · baja confianza':''),k)));
+    buildComparison();
     chapterList();
     drawCharts();
     lastRow=lastChapter=lastFrame=-1;
-    const target=t??(samples.find(r=>r.pulse)??samples[0]).start;
+    const target=t??(official?41:Math.max(4,(samples.find(r=>r.pulse)??samples[0]).start));
     if (changed || t==null) go(target);
     else render(target,true);
   }
@@ -163,6 +242,7 @@
       showSignal(row);
       Array.from(byId('chapters').children).forEach((btn,k)=>btn.setAttribute('aria-current',String(official?chapter===k:samples[k]===row)));
     }
+    displayMatch(t,j);
     byId('clock').textContent=stamp(t);
     byId('tracking').textContent=(official?'SENAPRED':'CHV')+' · '+(values?.[4]!=null?'Seguimiento activo':values?'Sin puntos fiables':'Sin detección');
     boxes.forEach((b,k)=>{
