@@ -62,3 +62,19 @@ body header h1[class]{font-size:clamp(22px,2.4vw,36px)}
 body header>div:first-child>div.flex>span+span{padding-left:12px!important;border-left:1px solid #adc1bd!important}
 #tab-video button.toStages{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){body header>div:first-child>div.flex>span+span{padding-left:0!important;border:0!important}}
+.waterNews,.waterLinks,.waterReading{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.waterNews,.waterLinks{background:var(--ice)!important;color:var(--ink);padding:14px 18px;border-radius:5px;font-size:14px}
+.waterNews a,.waterLinks a{color:#075e55;font-weight:750}
+.waterGrid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.waterGrid article{padding:clamp(14px,2vw,28px);background:var(--card);border:1px solid var(--border);border-radius:5px;min-width:0}
+.waterGrid p{color:var(--muted-foreground);margin:8px 0 16px}
+.waterGrid table{border-collapse:collapse;width:100%;text-align:left;margin:20px 0;font-variant-numeric:tabular-nums}
+.waterGrid tr,.waterReading{border-bottom:1px solid var(--border)}
+.waterReading{padding:12px 0}
+.waterReading b{color:var(--water);font-size:22px}
+.waterGrid progress{display:block;width:100%;height:6px;margin-top:5px;appearance:none;border:none}
+.waterGrid progress::-webkit-progress-bar{background:#364960}
+.waterGrid progress::-webkit-progress-value{background:var(--water)}
+.waterGrid td:last-child progress::-webkit-progress-value{background:#ffc485}
+.waterGrid h3{margin:24px 0 0}
+@media(max-width:940px){.waterGrid{grid-template-columns:1fr}.waterGrid :is(th,td){padding:10px 4px;font-size:13px}}

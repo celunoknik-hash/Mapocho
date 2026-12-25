@@ -157,7 +157,7 @@ header>div:last-child{flex-wrap:wrap;gap:5px}
 header button{padding:6px 9px}
 }
 @media(max-width:370px){#mapTools>div:last-child{grid-template-columns:1fr 1fr 36px 48px 36px}#shortControls{padding:7px}#shortControls>div:first-child{gap:4px}#shortControls button{padding-inline:6px}}
-</style><link rel="stylesheet" href="./prensa/video.css?v=3"><link rel="stylesheet" href="./cuenca.css?v=1">
+</style><link rel="stylesheet" href="./prensa/video.css?v=3"><link rel="stylesheet" href="./cuenca.css?v=2">
   <link rel="icon" href="./prensa/rio.svg" type="image/svg+xml">
   <link rel="canonical" href="https://valoraweb.cl/webcreadas/mapocho/">
   <script defer src="./prensa/datos.js"></script>
@@ -176,10 +176,10 @@ header button{padding:6px 9px}
             Alerta Sanitaria RM
           </span>
           <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
-            Actualizado: 21 dic 2026
+            Actualizado: 24 dic 2026
           </span>
           <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-500 border border-amber-500/30">
-            <span id="headerGates">19 bocatomas cerradas</span>
+            <span id="headerGates">Riego · Reapertura autorizada en Mallarauco</span>
           </span>
           <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
             14 comunas · 110 km
@@ -297,6 +297,7 @@ header button{padding:6px 9px}
 
     <!-- TAB 1: MAPA Y SIMULACION -->
     <section id="tab-map" class="tab-panel space-y-3">
+      <div class="waterNews"><strong>San Enrique · 0,83 mg/L de manganeso</strong><span>El parte del 23 de diciembre informó 0,95 mg/L. Los valores corresponden al río antes del tratamiento.</span><a href="https://www.gob.cl/noticias/los-bronces-gobierno-presenta-querella-contra-anglo-american-y-o/" target="_blank" rel="noopener noreferrer">Parte del 24 dic ↗</a></div>
       <div id="horizon" role="group" aria-label="Plazo de la simulación">
 <button data-month="0" aria-pressed="true">30 días</button>
 <button data-month="6" aria-pressed="false">6 meses</button>
@@ -740,7 +741,7 @@ header button{padding:6px 9px}
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1.5 rounded bg-cyan-500"></span>Napas subterráneas</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>Pozos / APR</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Humedales / fauna</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1.5 rounded bg-amber-500"></span><span id="gateLegend">Bocatomas cerradas (✕)</span></span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1.5 rounded bg-amber-500"></span><span id="gateLegend">Cierres simulados · 21 dic</span></span>
               </div>
               <span class="italic">Zoom con rueda o dos dedos. Recorrido esquemático y tiempos simulados, sin medición en vivo.</span>
             </div>
@@ -805,27 +806,27 @@ header button{padding:6px 9px}
 
           <!-- Disclaimer note -->
           <div class="rounded-xl p-3 bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
-            <strong>Nota metodológica:</strong> Los datos medidos (Mn, Cu, Cd) provienen de reportes públicos de cauces superficiales hasta el 21 dic 2026 (no agua potable de red). La animación roja y la infiltración a napas son una <em>simulación esquemática</em>.
+            <strong>Nota metodológica:</strong> Los datos del río y las medidas administrativas tienen fechas propias. El escenario de 19 cierres representa el 21 de diciembre. La animación roja y la infiltración a napas son una <em>simulación esquemática</em>.
           </div>
         </aside>
       </div>
     <!-- KPI Strip -->
     <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
-        <div class="text-xs text-[var(--muted-foreground)]">Manganeso máx. (cauce)</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Mn total · Los Almendros</div>
         <div class="mt-1 flex items-baseline gap-1.5">
-          <span class="text-xl font-bold text-red-500 tabular-nums">36,16</span>
+          <span class="text-xl font-bold text-red-500 tabular-nums">95,25</span>
           <span class="text-xs text-[var(--muted-foreground)]">mg/L</span>
         </div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-0.5">San Francisco · NCh 409: 0,1</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-0.5">20 dic · mg por litro de río</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
-        <div class="text-xs text-[var(--muted-foreground)]">Cobre máx. reportado</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Cu total · Los Almendros</div>
         <div class="mt-1 flex items-baseline gap-1.5">
-          <span class="text-xl font-bold text-amber-500 tabular-nums">35,27</span>
+          <span class="text-xl font-bold text-amber-500 tabular-nums">180,00</span>
           <span class="text-xs text-[var(--muted-foreground)]">mg/L</span>
         </div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Pico 4 dic · Cadmio: 0,011</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-0.5">19 dic · mg por litro de río</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
         <div class="text-xs text-[var(--muted-foreground)]">Derrame inicial (25 nov)</div>
@@ -854,6 +855,15 @@ header button{padding:6px 9px}
 
     <!-- TAB 2: ANALISIS Y GRAFICOS -->
     <section id="tab-charts" class="tab-panel hidden space-y-4">
+<div class="waterGrid">
+<article><h2>Metales totales en Los Almendros</h2><p>Agua del río Mapocho · Diciembre de 2026 · mg/L</p>
+<table><thead><tr><th>Muestra</th><th>Manganeso</th><th>Cobre</th></tr></thead><tbody><tr><th scope="row">18 dic</th><td><b>1,84</b><progress aria-label="Manganeso en mg/L" max="180" value="1.84"></progress></td><td><b>2,44</b><progress aria-label="Cobre en mg/L" max="180" value="2.44"></progress></td></tr><tr><th scope="row">19 dic</th><td><b>94,10</b><progress aria-label="Manganeso en mg/L" max="180" value="94.10"></progress></td><td><b>180,00</b><progress aria-label="Cobre en mg/L" max="180" value="180.00"></progress></td></tr><tr><th scope="row">20 dic</th><td><b>95,25</b><progress aria-label="Manganeso en mg/L" max="180" value="95.25"></progress></td><td><b>166,00</b><progress aria-label="Cobre en mg/L" max="180" value="166.00"></progress></td></tr><tr><th scope="row">21 dic</th><td><b>4,80</b><progress aria-label="Manganeso en mg/L" max="180" value="4.80"></progress></td><td><b>8,76</b><progress aria-label="Cobre en mg/L" max="180" value="8.76"></progress></td></tr><tr><th scope="row">22 dic</th><td><b>3,30</b><progress aria-label="Manganeso en mg/L" max="180" value="3.30"></progress></td><td><b>5,58</b><progress aria-label="Cobre en mg/L" max="180" value="5.58"></progress></td></tr></tbody></table>
+<p>Ambas barras usan la misma escala de 0 a 180 mg/L. Una muestra por día. <a href="https://www.df.cl/empresas/medio-ambiente/mas-senala-que-anglo-mostro-disposicion-a-reparar-a-agricultores-en-un" target="_blank" rel="noopener noreferrer">Diario Financiero, con datos del expediente de la SMA ↗</a></p></article>
+<article><h2>Manganeso en San Enrique</h2><p>El valor bajó 0,12 mg/L entre los dos partes oficiales. Las cifras corresponden al río antes de la potabilización.</p>
+<div class="waterReading"><a href="https://www.gob.cl/noticias/actualizacion-los-bronces-autoridades-impulsan-acciones-legales/" target="_blank" rel="noopener noreferrer">23 dic · 07:00 ↗</a><b>0,95 mg/L</b></div>
+<div class="waterReading"><a href="https://www.gob.cl/noticias/los-bronces-gobierno-presenta-querella-contra-anglo-american-y-o/" target="_blank" rel="noopener noreferrer">Parte del 24 dic ↗</a><b>0,83 mg/L</b></div>
+<p>El segundo parte no precisa la hora de muestreo. Los informes no distinguen aquí entre manganeso total y disuelto. Por eso estos datos se presentan separados de Los Almendros.</p>
+<h3>Riego en Mallarauco</h3><p>Salud autorizó reabrir la bocatoma tras cuatro días con metales por debajo de los límites de riego. La autorización corresponde solo a esa captación.</p></article></div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Chart 1: Manganeso reported values -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
@@ -868,7 +878,7 @@ header button{padding:6px 9px}
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
           <div>
             <h2 class="text-sm font-bold">Evolución del Cobre (Cu) en cuenca alta</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Serie de mediciones reportadas (mg/L) con pico máximo el 4 de diciembre de 2026.</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Los Almendros · 3 al 6 de diciembre de 2026 · mg/L.</p>
           </div>
           <div id="chartCu" class="w-full overflow-x-auto"></div>
         </div>
@@ -956,7 +966,7 @@ header button{padding:6px 9px}
           <div class="flex items-start justify-between gap-2">
             <div>
               <h2 class="text-sm font-bold text-amber-500">Zonas agrícolas suministradas (+12.000 ha)</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">Áreas abastecidas por los 19 canales de riego cerrados, esteros y pozos agrícolas.</p>
+              <p class="text-xs text-[var(--muted-foreground)]">Áreas abastecidas por canales de riego, esteros y pozos agrícolas.</p>
             </div>
             <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-500 shrink-0">Emergencia RM</span>
           </div>
@@ -984,6 +994,7 @@ header button{padding:6px 9px}
 
     <!-- TAB 3: REGISTRO Y MONITOREO -->
     <section id="tab-registry" class="tab-panel hidden space-y-3">
+<div class="waterLinks">Fuentes de diciembre de 2026 <a href="https://www.df.cl/empresas/medio-ambiente/mas-senala-que-anglo-mostro-disposicion-a-reparar-a-agricultores-en-un" target="_blank" rel="noopener noreferrer">Los Almendros · DF ↗</a> <a href="https://www.gob.cl/noticias/actualizacion-los-bronces-autoridades-impulsan-acciones-legales/" target="_blank" rel="noopener noreferrer">Gobierno · 23 dic ↗</a> <a href="https://www.gob.cl/noticias/los-bronces-gobierno-presenta-querella-contra-anglo-american-y-o/" target="_blank" rel="noopener noreferrer">Gobierno · 24 dic ↗</a></div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
         <div class="flex flex-wrap items-center gap-2">
           <input id="searchRegistry" type="text" placeholder="Buscar punto, comuna o canal..." class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] w-full sm:w-56" />
@@ -1081,7 +1092,7 @@ header button{padding:6px 9px}
               </tr>
               <tr>
                 <td class="py-2.5 px-3 font-bold text-amber-500">Cobre (Cu)</td>
-                <td class="py-2.5 px-3 font-mono">35,27 mg/L (pico 4 dic)</td>
+                <td class="py-2.5 px-3 font-mono">35,27 mg/L (4 dic)</td>
                 <td class="py-2.5 px-3 font-mono">2,0 mg/L (NCh 409)</td>
                 <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Tóxico para peces, anfibios e invertebrados bentónicos; inhibe crecimiento vegetal en exceso.</td>
               </tr>
@@ -1112,7 +1123,7 @@ header button{padding:6px 9px}
           </div>
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
             <div class="font-bold">Agricultores y pozos APR</div>
-            <p class="text-[var(--muted-foreground)]">Respetar el cierre de las 19 bocatomas de riego. Antes de usar norias o pozos someros cercanos al lecho, solicitar análisis de metales disueltos (Mn, Cu, Cd).</p>
+            <p class="text-[var(--muted-foreground)]">El 24 de diciembre se informó la autorización para reabrir Mallarauco. Las otras bocatomas seguían en evaluación. Antes de usar norias o pozos someros cercanos al lecho, solicitar análisis de metales disueltos (Mn, Cu, Cd).</p>
           </div>
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
             <div class="font-bold">Vigilancia en la desembocadura</div>
@@ -1128,7 +1139,7 @@ header button{padding:6px 9px}
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
           <div>
             <h2 class="text-sm font-bold">Cronología de la Emergencia Ambiental (2025–2026)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Hitos verificados desde los primeros hallazgos de la DGA hasta la Alerta Sanitaria en diciembre de 2026.</p>
+      <p>Desde los primeros antecedentes hasta el parte del 24 de diciembre de 2026.</p>
           </div>
           <div class="flex flex-wrap gap-1.5" id="tlFilters">
             <button data-cat="all" class="tl-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-red-600 text-white cursor-pointer">Todos</button>
@@ -1226,7 +1237,7 @@ header button{padding:6px 9px}
         badge: 'Crítico',
         badgeClass: 'bg-red-600/15 text-red-500',
         desc: 'Origen del derrame de ~5.600 m³ de solución ácida (25 nov) tras falla eléctrica en bombas de recirculación, seguido por descargas de planta de neutralización y un nuevo vertimiento el 18–19 de diciembre. Paralizada temporalmente por 10 días.',
-        metrics: [['Derrame inicial', '5.600 m³'], ['Mn cerca faena', '36,16 mg/L'], ['Cobre máx.', '35,27 mg/L'], ['Medida judicial', 'Paralización 10d']],
+        metrics: [['Derrame inicial', '5.600 m³'], ['Mn cerca faena', '36,16 mg/L'], ['Cu · 4 dic', '35,27 mg/L'], ['Medida judicial', 'Paralización 10d']],
         impact: 'Afectación directa a Río San Francisco, flora y fauna altoandina, e infiltración hacia el origen del Mapocho.'
       },
       'los-almendros': {
@@ -1235,8 +1246,8 @@ header button{padding:6px 9px}
         coords: 'Río San Francisco / Mapocho · Lo Barnechea',
         badge: 'Crítico',
         badgeClass: 'bg-red-600/15 text-red-500',
-        desc: 'Punto clave previo al ingreso del caudal a la zona urbana oriente. Registró un salto de manganeso de 3,17 mg/L (10 dic) a 10,86 mg/L (13–14 dic), junto con incremento de cadmio.',
-        metrics: [['Mn (13–14 dic)', '10,86 mg/L'], ['Mn (10 dic)', '3,17 mg/L'], ['Cd (13–14 dic)', '0,011 mg/L'], ['Ref. OMS Mn', '0,08 mg/L']],
+      desc: 'El 22 de diciembre se registraron 3,30 mg/L de manganeso total y 5,58 mg/L de cobre total. Consulta la serie y su fuente en Gráficos.',
+      metrics: [['Mn · 20 dic', '95,25 mg/L'], ['Mn · 22 dic', '3,30 mg/L'], ['Cu · 19 dic', '180,00 mg/L'], ['Cu · 22 dic', '5,58 mg/L']],
         impact: 'Afecta directamente la captación de agua potable para el sector oriente de Santiago.'
       },
       'puente-nilhue': {
@@ -1255,9 +1266,9 @@ header button{padding:6px 9px}
         coords: 'Lo Barnechea / Vitacura',
         badge: 'Alerta',
         badgeClass: 'bg-amber-500/15 text-amber-500',
-        desc: 'Una de las seis plantas paralizadas preventivamente el 1 de diciembre. Su diseño permite tratar entre 0,7 y 1,2 mg/L de manganeso, pero el cauce alcanzó 7,012 mg/L según resolución de la SMA.',
-        metrics: [['Mn en cauce (SMA)', '7,012 mg/L'], ['Capacidad planta', '0,7–1,2 mg/L'], ['Plantas pausadas', '6 de 8'], ['Red potable', 'Garantizada']],
-        impact: 'Interrupción preventiva de captación superficial para evitar ingreso de metales a la red.'
+      desc: 'El Gobierno informó una baja de manganeso entre los partes del 23 y 24 de diciembre. Se mide agua del río antes del tratamiento.',
+      metrics: [['Mn · 23 dic', '0,95 mg/L'], ['Mn · parte 24 dic', '0,83 mg/L']],
+      impact: 'La disminución por sí sola no confirma que la planta haya retomado la captación.'
       },
       'lo-saldes': {
         title: 'Puente Lo Saldes / Providencia (Huelén)',
@@ -1305,9 +1316,9 @@ header button{padding:6px 9px}
         coords: 'Maipú · Padre Hurtado · Peñaflor · Talagante · El Monte',
         badge: 'Crítico',
         badgeClass: 'bg-red-600/15 text-red-500',
-        desc: 'El Gobierno mantuvo cerradas preventivamente las 19 bocatomas de riego agrícola tras detectarse 7 metales sobre límites de riego (Mn casi 94× el límite en informe RM).',
-        metrics: [['Bocatomas cerradas', '19'], ['Metales sobre norma', '7'], ['Mn vs riego', '~94× límite'], ['Emergencia agrícola', 'Declarada RM']],
-        impact: 'Pérdida de cosechas (hortalizas, frutales), riesgo de metales en suelos si se reabre sin certeza.'
+      desc: 'El 24 de diciembre Salud autorizó la reapertura de Mallarauco tras cuatro días con metales bajo los límites de riego.',
+      metrics: [['Cierres iniciales', '19'], ['Autorización', 'Mallarauco']],
+      impact: 'El Gobierno anunció dos controles diarios para las demás bocatomas.'
       },
       'humedal-mapocho': {
         title: 'Humedal Urbano Río Mapocho',
@@ -1515,8 +1526,17 @@ header button{padding:6px 9px}
       { id: 'humedal-maipo', x: 102, y: 456, label: '', color: '#10b981', dy: 0 }
     ];
 
-    const DEFAULT_REGISTRY = [
-      { id: 'r1', point: 'Río San Francisco (cerca faena)', zone: 'alta', zoneLabel: 'Cuenca Alta', date: '2026-12-14', mn: '36,16', others: 'Solución ácida / Cu máx 35,27 mg/L', status: 'Crítico', action: 'Paralización temporal Los Bronces (10 días)' },
+    const DEC_REPORTS = [
+      {id:'se24', point:'San Enrique · parte del 24 dic',zone:'alta',zoneLabel:'Cuenca Alta',date:'2026-12-24',mn:'0,83',others:'Sin detalle',status:'Reporte',action:'Gob.cl · Fecha del parte',source:'https://www.gob.cl/noticias/los-bronces-gobierno-presenta-querella-contra-anglo-american-y-o/'},
+      {id:'se23', point:'San Enrique · 07:00',zone:'alta',zoneLabel:'Cuenca Alta',date:'2026-12-23',mn:'0,95',others:'Sin detalle',status:'Reporte',action:'Gob.cl · Captación suspendida',source:'https://www.gob.cl/noticias/actualizacion-los-bronces-autoridades-impulsan-acciones-legales/'},
+      {id:'la22',point:'Los Almendros · metales totales',zone:'alta',zoneLabel:'Cuenca Alta',date:'2026-12-22',mn:'3,30',others:'Cu 5,58 mg/L',status:'Reporte',action:'Diario Financiero · expediente SMA',source:'https://www.df.cl/empresas/medio-ambiente/mas-senala-que-anglo-mostro-disposicion-a-reparar-a-agricultores-en-un'},
+      {id:'la21',point:'Los Almendros · metales totales',zone:'alta',zoneLabel:'Cuenca Alta',date:'2026-12-21',mn:'4,80',others:'Cu 8,76 mg/L',status:'Reporte',action:'Diario Financiero · expediente SMA',source:'https://www.df.cl/empresas/medio-ambiente/mas-senala-que-anglo-mostro-disposicion-a-reparar-a-agricultores-en-un'},
+      {id:'la20',point:'Los Almendros · metales totales',zone:'alta',zoneLabel:'Cuenca Alta',date:'2026-12-20',mn:'95,25',others:'Cu 166,00 mg/L',status:'Reporte',action:'Diario Financiero · expediente SMA',source:'https://www.df.cl/empresas/medio-ambiente/mas-senala-que-anglo-mostro-disposicion-a-reparar-a-agricultores-en-un'},
+      {id:'la19',point:'Los Almendros · metales totales',zone:'alta',zoneLabel:'Cuenca Alta',date:'2026-12-19',mn:'94,10',others:'Cu 180,00 mg/L',status:'Reporte',action:'Diario Financiero · expediente SMA',source:'https://www.df.cl/empresas/medio-ambiente/mas-senala-que-anglo-mostro-disposicion-a-reparar-a-agricultores-en-un'},
+      {id:'la18',point:'Los Almendros · metales totales',zone:'alta',zoneLabel:'Cuenca Alta',date:'2026-12-18',mn:'1,84',others:'Cu 2,44 mg/L',status:'Reporte',action:'Diario Financiero · expediente SMA',source:'https://www.df.cl/empresas/medio-ambiente/mas-senala-que-anglo-mostro-disposicion-a-reparar-a-agricultores-en-un'},
+    ];
+    const DEFAULT_REGISTRY = [...DEC_REPORTS,
+      { id: 'r1', point: 'Río San Francisco (cerca faena)', zone: 'alta', zoneLabel: 'Cuenca Alta', date: '2026-12-14', mn: '36,16', others: 'Solución ácida / Cu 4 dic 35,27 mg/L', status: 'Crítico', action: 'Paralización temporal Los Bronces (10 días)' },
       { id: 'r2', point: 'Los Almendros', zone: 'alta', zoneLabel: 'Cuenca Alta', date: '2026-12-14', mn: '10,86', others: 'Cd 0,011 mg/L (subió desde 0,0054)', status: 'Crítico', action: 'Fiscalización SMA + denuncia penal' },
       { id: 'r3', point: 'Puente Ñilhue', zone: 'alta', zoneLabel: 'Cuenca Alta', date: '2026-12-18', mn: '0,40–0,80', others: 'Previo a nueva descarga del 19 dic', status: 'Alerta', action: 'Monitoreo continuo reportado' },
       { id: 'r4', point: 'Planta San Enrique (cauce Mapocho)', zone: 'alta', zoneLabel: 'Cuenca Alta', date: '2026-12-02', mn: '7,012', others: 'Capacidad planta: 0,7–1,2 mg/L', status: 'Crítico', action: '6 de 8 plantas Aguas Cordillera pausadas' },
@@ -1534,7 +1554,7 @@ header button{padding:6px 9px}
     let REGISTRY_ROWS = (() => {
       try {
         const saved = localStorage.getItem('mapocho_registry_v2');
-        if (saved) return JSON.parse(saved);
+      if (saved) return [...DEC_REPORTS, ...JSON.parse(saved).filter(r=>!DEC_REPORTS.some(n=>n.id===r.id))];
       } catch (e) {}
       return DEFAULT_REGISTRY.slice();
     })();
@@ -1594,7 +1614,7 @@ header button{padding:6px 9px}
         title: 'Agricultura, Suelos y Riego',
         level: 'Riesgo Crítico',
         color: 'text-amber-500 border-amber-500/30 bg-amber-500/10',
-        summary: '19 bocatomas de riego permanecen cerradas tras detectarse 7 metales sobre norma de riego en la Región Metropolitana.',
+      summary: 'El 24 de diciembre se informó la autorización para reabrir Mallarauco. El resto de las bocatomas continuaba bajo monitoreo.',
         items: ['Riesgo de pérdida total de siembras en Talagante (ej. La Manresa)', 'Hortalizas de hoja y frutales expuestos a absorción por riego', 'Acumulación de cadmio (Cd) y manganeso en suelos cultivables', 'Emergencia Agrícola declarada en la Región Metropolitana']
       },
       {
@@ -1612,12 +1632,16 @@ header button{padding:6px 9px}
       { date: '25 nov 2026', cat: 'derrame', title: 'Primer derrame en Los Bronces (~5.600 m³)', desc: 'Falla eléctrica en bombas de recirculación de planta de cátodos San Francisco provoca desbordamiento de solución ácida al río San Francisco.', tag: 'Crítico', cls: 'bg-red-600/15 text-red-500' },
       { date: '27–29 nov 2026', cat: 'derrame', title: 'Segunda descarga desde planta de neutralización', desc: 'Anglo American descarga soluciones al río San Francisco durante trabajos de estabilización; se informa a la SMA el 29 nov.', tag: 'Alerta', cls: 'bg-amber-500/15 text-amber-500' },
       { date: '1–2 dic 2026', cat: 'salud', title: 'Paralización de 6 plantas de agua potable', desc: 'Aguas Andinas detiene preventivamente 6 de 8 plantas de Aguas Cordillera. SMA consigna 7,012 mg/L de Mn en el Mapocho.', tag: 'Crítico', cls: 'bg-red-600/15 text-red-500' },
-      { date: '4 dic 2026', cat: 'derrame', title: 'Máximo de cobre y oficios regionales', desc: 'Se registra máximo de cobre de 35,27 mg/L. Gobierno Regional oficia a SMA, SISS, DGA, Sernageomin y Seremi de Salud.', tag: 'Alerta', cls: 'bg-amber-500/15 text-amber-500' },
+      { date: '4 dic 2026', cat: 'derrame', title: 'Cobre en Los Almendros y oficios regionales', desc: 'Se registra cobre total de 35,27 mg/L. Gobierno Regional oficia a SMA, SISS, DGA, Sernageomin y Seremi de Salud.', tag: 'Alerta', cls: 'bg-amber-500/15 text-amber-500' },
       { date: '7 dic 2026', cat: 'legal', title: 'Cierre de accesos y remisión a Fiscalía', desc: 'Vitacura cierra accesos al cauce del Mapocho. La SMA remite antecedentes al Ministerio Público para investigación penal.', tag: 'Investigación', cls: 'bg-sky-500/15 text-sky-500' },
       { date: '13–16 dic 2026', cat: 'salud', title: 'Siete metales sobre norma de riego', desc: 'Los Almendros sube Mn a 10,86 mg/L y Cd a 0,011 mg/L. Informe del Gobierno de Santiago revela Mn casi 94× límite para riego.', tag: 'Crítico', cls: 'bg-red-600/15 text-red-500' },
       { date: '17 dic 2026', cat: 'legal', title: 'SMA formula tres cargos', desc: 'La Superintendencia del Medio Ambiente notifica formulación de cargos contra Anglo American Sur S.A.', tag: 'Sanción', cls: 'bg-violet-500/15 text-violet-500' },
       { date: '18–19 dic 2026', cat: 'derrame', title: 'Nueva descarga, paralización y Alerta Sanitaria', desc: 'Nuevo vertimiento con metales disueltos. Segundo Tribunal Ambiental autoriza paralizar Los Bronces por 10 días y Minsal decreta Alerta Sanitaria RM.', tag: 'Crítico', cls: 'bg-red-600/15 text-red-500' },
-      { date: '20–21 dic 2026', cat: 'salud', title: '19 bocatomas cerradas y emergencia agrícola', desc: 'Talagante clausura campings y advierte pérdida de siembras; se mantiene garantía sobre agua potable de red y prohibición de riego/baño.', tag: 'Actual', cls: 'bg-red-600/15 text-red-500' }
+      { date: '20–21 dic 2026', cat: 'salud', title: '19 bocatomas cerradas y emergencia agrícola', desc: 'Talagante clausura campings y advierte pérdida de siembras; se mantiene garantía sobre agua potable de red y prohibición de riego/baño.', tag: 'Antecedente', cls: 'bg-red-600/15 text-red-500' },
+      {date:'22 dic 2026',cat:'salud',title:'Monitoreo de biodiversidad',desc:'El Ministerio del Medio Ambiente informó el inicio de trabajos en la confluencia del San Francisco y el Molina para estudiar organismos del agua y de los sedimentos.',tag:'Parte oficial',cls:'text-emerald-500',source:'https://mma.gob.cl/comienzan-monitoreos-intensivos-en-la-cuenca-del-rio-mapocho-tras-las-descargas-de-los-bronces-de-anglo-american/'},
+      {date:'23 dic 2026',cat:'salud',title:'Manganeso en San Enrique',desc:'A las 07:00 se registraron 0,95 mg/L en la bocatoma. La autoridad mantuvo suspendida la captación en ese punto.',tag:'Parte oficial',cls:'text-emerald-500',source:'https://www.gob.cl/noticias/actualizacion-los-bronces-autoridades-impulsan-acciones-legales/'},
+      {date:'24 dic 2026',cat:'legal',title:'Clausura temporal de Los Bronces',desc:'El Gobierno informó que Sernageomin decretó la clausura temporal por incumplimiento de las medidas exigidas.',tag:'Parte oficial',cls:'text-emerald-500',source:'https://www.gob.cl/noticias/los-bronces-gobierno-presenta-querella-contra-anglo-american-y-o/'},
+      {date:'24 dic 2026',cat:'salud',title:'San Enrique y Mallarauco',desc:'El parte informó 0,83 mg/L de manganeso en San Enrique. Salud autorizó reabrir Mallarauco tras cuatro días con metales bajo los límites de riego.',tag:'Parte oficial',cls:'text-emerald-500',source:'https://www.gob.cl/noticias/los-bronces-gobierno-presenta-querella-contra-anglo-american-y-o/'},
     ];
 
     // ---------- Charts (Pure SVG) ----------
@@ -1630,7 +1654,7 @@ header button{padding:6px 9px}
         { label: 'San Enrique (SMA 2 dic)', val: 7.01, color: '#f59e0b' },
         { label: 'Los Almendros (10 dic)', val: 3.17, color: '#eab308' },
         { label: 'Pte. Ñilhue (18 dic)', val: 0.80, color: '#38bdf8' },
-        { label: 'Norma NCh 409', val: 0.10, color: '#10b981' }
+        { label: 'Ref. agua potable', val: 0.10, color: '#10b981' }
       ];
       const maxMn = 40;
       const mnSvg = `
@@ -1649,10 +1673,10 @@ header button{padding:6px 9px}
 
       // Cobre line/area chart
       const cuData = [
-        { label: 'Muestra 1', val: 12.71 },
+        { label: '3 dic', val: 12.71 },
         { label: 'Pico (4 dic)', val: 35.27 },
-        { label: 'Muestra 3', val: 28.37 },
-        { label: 'Muestra 4', val: 18.46 }
+        { label: '5 dic', val: 28.37 },
+        { label: '6 dic', val: 18.46 }
       ];
       const pts = cuData.map((d, i) => ({
         x: 68 + i * 130,
@@ -1740,7 +1764,7 @@ header button{padding:6px 9px}
           <td class="py-2.5 px-3 font-mono font-semibold whitespace-nowrap ${r.status === 'Crítico' ? 'text-red-500' : ''}">${r.mn}</td>
           <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${r.others}</td>
           <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${badgeMap[r.status] || ''}">${r.status}</span></td>
-          <td class="py-2.5 px-3">${r.action}</td>
+          <td class="py-2.5 px-3">${DEC_REPORTS.some(n=>n.id===r.id) ? `<a target="_blank" rel="noopener noreferrer" href="${r.source}">${r.action} ↗</a>` : r.action}</td>
           <td class="py-2.5 px-3 text-right">${r.custom ? `<button data-del="${r.id}" class="text-xs text-red-500 hover:underline cursor-pointer">Eliminar</button>` : ''}</td>
         </tr>
       `).join('') : `<tr><td colspan="8" class="py-6 text-center text-[var(--muted-foreground)]">Sin resultados para el filtro actual.</td></tr>`;
@@ -1787,6 +1811,7 @@ header button{padding:6px 9px}
               <span class="px-2 py-0.5 rounded-full text-xs font-medium ${t.cls}">${t.tag}</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${t.desc}</p>
+              ${t.source ? `<a href="${t.source}" target="_blank" rel="noopener noreferrer">Consultar parte oficial ↗</a>` : ''}
           </div>
         </div>
       `).join('');
@@ -1884,7 +1909,7 @@ header button{padding:6px 9px}
       } 
       put('routeToggle',active?'Ruta del río':'Pluma simulada');
       put('routeKey',active&&good?'Tramo bajo vigilancia':active?'Ruta hipotética de exposición':'Pluma simulada');
-      put('headerGates',active&&good?'Cierre preventivo · hipótesis':active?'Sin cierre · hipótesis':'19 bocatomas cerradas');
+      put('headerGates',active&&good?'Cierre preventivo · hipótesis':active?'Sin cierre · hipótesis':'Riego · Reapertura autorizada en Mallarauco');
       lastTs=0;
       updatePlume(Math.min(progress,100));
     }
@@ -1932,7 +1957,7 @@ header button{padding:6px 9px}
         el.style.strokeDashoffset=length*(1-portion);
       });
       document.getElementById('basinSvg').classList.toggle('open-gates',open);
-      document.getElementById('gateLegend').textContent=open?'Bocatomas abiertas (simulación)':'Bocatomas cerradas (✕)';
+      document.getElementById('gateLegend').textContent=open?'Bocatomas abiertas (simulación)':'Cierres simulados · 21 dic';
 
       // Readouts
       const simDay = (pct * 0.30).toFixed(1).replace('.', ',');
@@ -1961,7 +1986,7 @@ header button{padding:6px 9px}
         titleEl.textContent = 'Cuenca Baja — Canales y Humedal';
         descEl.textContent = scenario === 'uncontained'
           ? 'En este escenario sin cierre, las derivaciones se iluminan a medida que el frente alcanza cada conexión.'
-          : '19 bocatomas cerradas contienen el ingreso a canales agrícolas, pero persiste riesgo en el Humedal Urbano y napas.';
+      : 'La simulación representa los cierres del 21 de diciembre. El 24 se informó la autorización para reabrir Mallarauco.';
         aqEl.textContent = 'Alto (Mapocho Bajo)'; aqEl.className = 'font-bold mt-0.5 text-red-500';
         faEl.textContent = 'Crítico (83 spp.)'; faEl.className = 'font-bold mt-0.5 text-red-500';
       } else {
@@ -2147,9 +2172,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&frame.classList.con
     document.getElementById('filterStatus').addEventListener('change', renderRegistry);
 
     document.getElementById('btnExportCsv').addEventListener('click', () => {
-      const headers = ['Punto', 'Zona', 'Fecha', 'Mn_mgL', 'Otros_Metales', 'Estado', 'Accion'];
+      const headers = ['Punto', 'Zona', 'Fecha', 'Mn_mgL', 'Otros_Metales', 'Estado', 'Accion', 'Fuente'];
       const lines = [headers.join(',')].concat(REGISTRY_ROWS.map(r =>
-        [r.point, r.zoneLabel, r.date, r.mn, r.others, r.status, r.action]
+        [r.point, r.zoneLabel, r.date, r.mn, r.others, r.status, r.action, r.source || ""]
           .map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')
       ));
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
