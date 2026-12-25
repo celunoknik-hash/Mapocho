@@ -157,12 +157,12 @@ header>div:last-child{flex-wrap:wrap;gap:5px}
 header button{padding:6px 9px}
 }
 @media(max-width:370px){#mapTools>div:last-child{grid-template-columns:1fr 1fr 36px 48px 36px}#shortControls{padding:7px}#shortControls>div:first-child{gap:4px}#shortControls button{padding-inline:6px}}
-</style><link rel="stylesheet" href="./prensa/video.css?v=3">
+</style><link rel="stylesheet" href="./prensa/video.css?v=3"><link rel="stylesheet" href="./cuenca.css?v=1">
   <link rel="icon" href="./prensa/rio.svg" type="image/svg+xml">
   <link rel="canonical" href="https://valoraweb.cl/webcreadas/mapocho/">
   <script defer src="./prensa/datos.js"></script>
   <script defer src="./prensa/cruce.js"></script>
-  <script defer src="./prensa/video.js?v=3"></script>
+  <script defer src="./prensa/etapas.js"></script><script defer src="./prensa/video.js?v=4"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-4">
@@ -185,9 +185,7 @@ header button{padding:6px 9px}
             14 comunas · 110 km
           </span>
         </div>
-        <h1 class="text-lg sm:text-xl font-bold tracking-tight">
-          Río Mapocho · Monitor ambiental
-        </h1>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight"><svg aria-hidden="true" width="54" height="42" viewBox="0 0 54 42" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 22 18 6 28 16 39 5 52 18M2 28Q13 22 26 28T52 28M2 36Q13 30 26 36T52 36"/></svg>Río Mapocho <small>Monitor ambiental</small></h1>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
           Registro detallado de contaminación, canales y bifurcaciones, infiltración a napas subterráneas, gráficos de metales, matriz comunal y simulación animada hasta el río Maipo.
         </p>
@@ -207,22 +205,12 @@ header button{padding:6px 9px}
 
     <!-- Navigation Tabs -->
     <nav class="flex items-center gap-1 border-b border-[var(--border)] overflow-x-auto no-scrollbar" role="tablist">
-      <button data-tab="map" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-red-500 text-red-500">
-        Mapa y Simulación
-      </button>
-      <button data-tab="video" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Video y análisis</button>
-      <button data-tab="charts" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-        Análisis y Gráficos
-      </button>
-      <button data-tab="registry" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-        Registro y Monitoreo
-      </button>
-      <button data-tab="vectors" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-        Qué Puede Contaminar
-      </button>
-      <button data-tab="timeline" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-        Cronología 2025–2026
-      </button>
+      <button data-tab="map" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-red-500 text-red-500"><span aria-hidden="true">01</span>Mapa y simulación</button>
+      <button data-tab="video" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"><span aria-hidden="true">02</span>Video y análisis</button>
+      <button data-tab="charts" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"><span aria-hidden="true">03</span>Gráficos</button>
+      <button data-tab="registry" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"><span aria-hidden="true">04</span>Monitoreo</button>
+      <button data-tab="vectors" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"><span aria-hidden="true">05</span>Contaminantes</button>
+      <button data-tab="timeline" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 whitespace-nowrap cursor-pointer border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"><span aria-hidden="true">06</span>Cronología</button>
     </nav>
 
     <section id="tab-video" class="tab-panel hidden" aria-labelledby="press-title">
@@ -255,9 +243,18 @@ header button{padding:6px 9px}
           <div class="press-motion">Movimiento de cabeza · 2 s <b id="press-movement"></b></div>
           <div id="press-reading"><div><b>Pulso de esta toma</b><strong id="press-pulse"></strong></div><p id="press-quality"></p><p id="press-joint" hidden></p></div>
           <div id="press-traces"></div>
-          <p class="press-help">Selecciona una curva para ir al instante correspondiente. Los huecos indican falta de datos.</p>
+          <button type="button" class="toStages">Ver movimiento por etapa ↓</button><p class="press-help">Selecciona una curva para ir al instante correspondiente. Los huecos indican falta de datos.</p>
         </aside>
       </div>
+      <section class="stages" aria-labelledby="stageTitle">
+        <div class="stageTop"><div><p class="press-label">SENAPRED · CONFIANZA BAJA</p>
+        <h3 id="stageTitle" tabindex="-1" aria-live="polite"></h3></div>
+        <p><strong>Estrés y nerviosismo · Indeterminados en los cuatro tramos</strong><br>Girar la cabeza, hablar o cambiar de postura puede modificar el movimiento y el pulso. Estas señales no distinguen la causa.</p></div>
+        <div id="press-stages"></div>
+        <details><summary>Cómo leer el movimiento y la cobertura</summary>
+        <p>El valor estima cuánto se desplaza el centro del recuadro facial cada 0,2 s, como porcentaje de la altura del rostro. Se muestra la mediana del tramo. Las barras comparten una escala de 0 a 6 %. El marcador puede moverse aunque la persona esté quieta.</p>
+        <p>La cobertura indica qué proporción de intervalos permitió ubicar el rostro en ambos extremos. Si no supera el 50 %, se omite el cálculo. Es un criterio de visualización. Las oclusiones, los cruces y el seguimiento por posición pueden causar errores de asignación.</p></details>
+      </section>
       <section class="press-periods">
         <h3 id="press-period-title"></h3>
         <div id="press-chapters"></div>

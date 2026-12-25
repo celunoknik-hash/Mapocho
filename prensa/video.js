@@ -81,6 +81,10 @@
   const match = () => window.mapochoMatch[letters[person]];
   const relative = seconds => seconds - (official ? 40 : 0);
   const secondsLabel = n => n.toLocaleString('es-CL') + ' s';
+  document.querySelector('.toStages').onclick=()=>{
+    document.getElementById('stageTitle').focus({preventScroll:true});
+    document.querySelector('.stages').scrollIntoView({block:'center'});
+  };
   function buildComparison() {
     const rows=match();
     const primary=rows[0];
@@ -203,6 +207,18 @@
     picker.options[0].disabled=true;
     samples.forEach((r,k)=>picker.add(new Option(interval(r)+(r.pulse?' · ≈'+r.pulse+' lpm · baja confianza':''),k)));
     buildComparison();
+    document.getElementById('stageTitle').textContent='Movimiento del rostro · '+letters[i]+' · '+names[i];
+    const labels=['Antes','Pregunta','Después · Pausa','Después · Respuesta'];
+    const fmt=n=>n.toLocaleString('es-CL',{minimumFractionDigits:1});
+    byId('stages').replaceChildren(...window.mapochoEtapas[i].map(([value,cov],k)=>{
+      const tile=document.createElement('article');
+      const duration=chapters[k+1][0]-chapters[k][0];
+      tile.innerHTML='<h4>'+labels[k]+'</h4><span>'+fmt(duration)+' s</span>'+
+        '<b>'+(value==null?'Sin datos suficientes':'≈ '+fmt(value)+' %')+'</b>'+
+        '<progress aria-label="Movimiento en porcentaje de altura facial" max="6" value="'+(value??0)+'"></progress>'+
+        '<small>Cobertura '+cov+' %</small>';
+      return tile;
+    }));
     chapterList();
     drawCharts();
     lastRow=lastChapter=lastFrame=-1;
