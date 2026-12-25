@@ -78,3 +78,9 @@ body header>div:first-child>div.flex>span+span{padding-left:12px!important;borde
 .waterGrid td:last-child progress::-webkit-progress-value{background:#ffc485}
 .waterGrid h3{margin:24px 0 0}
 @media(max-width:940px){.waterGrid{grid-template-columns:1fr}.waterGrid :is(th,td){padding:10px 4px;font-size:13px}}
+
+body>div.max-w-7xl{padding-top:4px}
+.back-valora{display:flex;width:fit-content;align-items:center;gap:8px;min-height:44px;color:var(--water);font-size:14px;font-weight:700;text-decoration:none}
+.back-valora:hover,.back-valora:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.back-valora:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.back-valora+header[class]{margin-top:4px}
