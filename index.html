@@ -157,12 +157,12 @@ header>div:last-child{flex-wrap:wrap;gap:5px}
 header button{padding:6px 9px}
 }
 @media(max-width:370px){#mapTools>div:last-child{grid-template-columns:1fr 1fr 36px 48px 36px}#shortControls{padding:7px}#shortControls>div:first-child{gap:4px}#shortControls button{padding-inline:6px}}
-</style><link rel="stylesheet" href="./prensa/video.css?v=3"><link rel="stylesheet" href="./cuenca.css?v=4">
+</style><link rel="stylesheet" href="./prensa/video.css?v=5"><link rel="stylesheet" href="./cuenca.css?v=4">
   <link rel="icon" href="./prensa/rio.svg" type="image/svg+xml">
   <link rel="canonical" href="https://valoraweb.cl/webcreadas/mapocho/">
   <script defer src="./prensa/datos.js"></script>
   <script defer src="./prensa/cruce.js"></script>
-  <script defer src="./prensa/etapas.js"></script><script defer src="./prensa/video.js?v=4"></script>
+  <script defer src="./prensa/etapas.js"></script><script defer src="./prensa/senales.js?v=1"></script><script defer src="./prensa/video.js?v=5"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-4">
@@ -233,9 +233,31 @@ header button{padding:6px 9px}
         <div class="press-player">
           <div id="press-stage">
             <video id="press-video" controls playsinline preload="none" poster="./prensa/portada.jpg" aria-label="Conferencia de prensa del 20 de diciembre"></video>
+            <canvas id="press-gaze" width="1920" height="1080" aria-hidden="true"></canvas>
             <div id="press-boxes"></div>
           </div>
-          <button id="press-swap" hidden></button><div class="press-caption">
+          <div class="press-sense">
+              <div class="gaze-controls" role="group" aria-label="Mostrar mirada">
+                <strong>Mirada</strong>
+                <button type="button" data-gaze="off" aria-pressed="true">Desactivada</button>
+                <button type="button" data-gaze="one" aria-pressed="false">Solo selección</button>
+                <button type="button" data-gaze="all" aria-pressed="false">Todas</button>
+              </div>
+              <div id="press-guide" hidden>
+                <b id="press-direction"></b>
+                <p>Turquesa para la selección y ámbar para el resto. Línea continua con señal ocular, discontinua solo con orientación de cabeza. El círculo indica dirección frontal aproximada.</p>
+                <p>Confianza baja. La dirección en pantalla no identifica el objeto que mira cada persona. Sin seguimiento, la marca desaparece. Para consultar el perfil de otra persona desde SENAPRED, su foto abre la toma de CHV.</p>
+              </div>
+              <div class="sound-row"><strong>Audio de la toma</strong><span id="press-hz"></span><span id="press-db"></span></div>
+              <button type="button" id="press-wave" aria-label="Nivel de audio. Pulsa en la gráfica para ir a un instante"><canvas width="1200" height="62"></canvas></button>
+              <details id="press-sound"><summary>Comparar voz y pausas por etapa</summary>
+                <p>Se analiza la mezcla de la cámara, incluidas voces fuera de plano y ruido. Seleccionar un rostro no aísla su voz. Estas señales no permiten determinar estrés, nerviosismo ni emociones individuales.</p>
+                <div id="press-acoustic"></div>
+                <p>Medianas por etapa. Un tono más alto suena más agudo. El tono en Hz se estima en los fragmentos periódicos. Se omite si cubren menos del 25 % del tramo. El nivel en dBFS se acerca a cero cuando el audio es más fuerte. Cada grabación tiene su propia ganancia.</p>
+                <p>La pausa indica el tiempo hasta la respuesta. Puede haber voces de fondo. La cobertura indica la proporción de intervalos con tono detectable.</p>
+              </details>
+            </div>
+            <button id="press-swap" hidden></button><div class="press-caption">
             <time id="press-clock"></time><div><h3 id="press-event"></h3><p id="press-note"></p></div>
           </div>
         </div>

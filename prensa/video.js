@@ -38,7 +38,7 @@
     return b;
   }
   const people = names.map((name,i) => {
-    const b = button(letters[i]+' · '+name+(i===1?' · SENAPRED':' · CHV'),()=>choose(i===1,i));
+    const b = button(letters[i]+' · '+name+(i===1?' · SENAPRED':' · CHV'),()=>selectFace(i));
     const img = document.createElement('img');
     img.src='./prensa/'+letters[i]+'.jpg';
     img.alt='';
@@ -54,6 +54,115 @@
     byId('boxes').append(b);
     return b;
   });
+  const gaze=byId('gaze').getContext('2d');
+  const wave=byId('wave').firstElementChild.getContext('2d');
+  const base=document.createElement('canvas');
+  base.width=1200;base.height=62;
+  let mode='off', audioRows=[], directions=[];
+  const toggles=[...document.querySelectorAll('[data-gaze]')];
+  toggles.forEach(btn=>btn.onclick=()=>{
+    mode=btn.dataset.gaze;
+    toggles.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    byId('guide').hidden=mode==='off';
+    paintGaze(lastFrame);
+  });
+  function selectFace(i){
+    if(mode==='off'||!track)return choose(i===1,i);
+    const playing=!player.paused;
+    const time=player.currentTime-(official?40:0);
+    if(official&&i===1)return;
+    choose(false,i,time>=0&&time<57?time:undefined);
+    if(playing)player.play().catch(()=>{});
+  }
+  function paintGaze(j){
+    gaze.clearRect(0,0,1920,1080);
+    if(mode==='off')return;
+    let count=0,summary='Sin señal en este instante';
+    const frame=directions[j]||[];
+    for(const k of [...people.keys()].filter(k=>k!==person).concat(person)){
+      const selected=k===person;
+      const r=frame[k];
+      if(!r||(!selected&&mode==='one'))continue;
+      count++;
+      const [x,y,dx,dy,eye]=r;
+      const size=Math.hypot(dx,dy);
+      const angle=Math.atan2(dy,dx);
+      const label=size<10?'Frontal':[ 'Derecha','Abajo a la derecha','Abajo','Abajo a la izquierda','Izquierda','Arriba a la izquierda','Arriba','Arriba a la derecha' ][(Math.round(angle*4/Math.PI)+8)%8];
+      if(selected)summary=label+' · '+(eye?'ojos y cabeza':'solo cabeza');
+      gaze.save();
+      gaze.translate(x,y);
+      gaze.rotate(angle);
+      const length=Math.min(selected?228:158,65+size*2.1);
+      const scale=gaze.canvas.clientWidth<500?1.45:1;
+      gaze.lineCap='round';gaze.lineJoin='round';
+      for(const edge of [true,false]){
+        const color=edge?'#08101bd9':selected?'#65ffde':'#ffd271';
+        gaze.strokeStyle=gaze.fillStyle=color;
+        gaze.lineWidth=scale*((selected?6:4)+(edge?5:0));
+        gaze.setLineDash(eye?[]:[13,12]);
+        gaze.beginPath();
+        if(size<10)gaze.arc(0,0,22,0,2*Math.PI);
+        else{gaze.moveTo(0,0);gaze.lineTo(length-10,0)}
+        gaze.stroke();
+        gaze.setLineDash([]);
+        if(size>=10){
+          gaze.beginPath();gaze.moveTo(length-25,-12);gaze.lineTo(length,0);gaze.lineTo(length-25,12);gaze.stroke();
+        }
+        gaze.beginPath();gaze.arc(0,0,(selected?7:5)+(edge?2:0),0,2*Math.PI);gaze.fill();
+      }
+      gaze.restore();
+      if(official&&mode==='all'&&!selected){
+        gaze.font='bold '+Math.round(26*scale)+'px monospace';
+        gaze.textAlign='center';
+        gaze.lineWidth=6;gaze.strokeStyle='#08101b';gaze.fillStyle='#ffd271';
+        gaze.strokeText(letters[k],x,y-51);gaze.fillText(letters[k],x,y-51);
+      }
+    }
+    byId('direction').textContent=letters[person]+' · '+summary+(mode==='all'?' · '+count+' de 9 con señal':'');
+  }
+  function prepareSignals(){
+    const src=window.pressSignals[official?'sen':'chv'];
+    audioRows=src.audio;directions=src.gaze;
+    const c=base.getContext('2d');
+    c.clearRect(0,0,1200,62);
+    c.fillStyle='#6bcbbd';
+    audioRows.forEach(([,db],j)=>{
+      const h=Math.max(1,Math.min(30,(db+58)*.64));
+      c.fillRect(j*1200/audioRows.length,31-h,1200/audioRows.length,h*2);
+    });
+    const median=arr=>{
+      arr.sort((a,b)=>a-b);
+      return Math.round((arr[Math.floor((arr.length-1)/2)]+arr[Math.floor(arr.length/2)])/2);
+    };
+    const steps=official?[0,1,2,3,4]:[1,2,3];
+    byId('acoustic').replaceChildren(...steps.map(i=>{
+      const start=chapters[i][0]-(official?0:40);
+      const end=(chapters[i+1]?.[0]??120)-(official?0:40);
+      const part=audioRows.slice(Math.round(start*10),Math.round(end*10));
+      const tones=part.map(r=>r[0]).filter(Boolean);
+      const coverage=tones.length/part.length;
+      const b=button('Escuchar '+chapters[i][1],()=>review(start));
+      b.dataset.index=i;
+      b.innerHTML='<strong>'+['Antes','Pregunta','Pausa','Respuesta','Después'][i]+'</strong><span>'+
+        (coverage>=.25?'≈ '+median(tones)+' Hz':'Tono N/D')+'</span><span>'+median(part.map(r=>r[1]))+' dBFS</span><small>Cobertura '+Math.round(coverage*100)+' %</small>';
+      return b;
+    }));
+  }
+  byId('wave').onclick=e=>{
+    const rect=wave.canvas.getBoundingClientRect();
+    go(e.detail?Math.max(0,Math.min(.999,(e.clientX-rect.left)/rect.width))*track.length/10:0);
+  };
+  function paintSignals(j,chapter){
+    paintGaze(j);
+    const [hz,db]=audioRows[j]||[];
+    byId('hz').textContent=hz?'Tono ≈ '+hz+' Hz':'Tono N/D';
+    byId('db').textContent=db==null?'Nivel N/D':db+' dBFS';
+    wave.clearRect(0,0,1200,62);wave.drawImage(base,0,0);
+    const x=j*1200/track.length;
+    wave.fillStyle='#10243099';wave.fillRect(x,0,1200-x,62);
+    wave.fillStyle='#ffda87';wave.fillRect(x,0,5,62);
+    for(const b of byId('acoustic').children)b.setAttribute('aria-current',String(Number(b.dataset.index)===chapter));
+  }
   function drawCharts() {
     byId('traces').replaceChildren();
     metrics.slice(0,official?4:5).forEach((label,k)=>{
@@ -206,6 +315,7 @@
     picker.replaceChildren(new Option('Fuera de los intervalos analizados',''));
     picker.options[0].disabled=true;
     samples.forEach((r,k)=>picker.add(new Option(interval(r)+(r.pulse?' · ≈'+r.pulse+' lpm · baja confianza':''),k)));
+    prepareSignals();
     buildComparison();
     document.getElementById('stageTitle').textContent='Movimiento del rostro · '+letters[i]+' · '+names[i];
     const labels=['Antes','Pregunta','Después · Pausa','Después · Respuesta'];
@@ -258,6 +368,7 @@
       showSignal(row);
       Array.from(byId('chapters').children).forEach((btn,k)=>btn.setAttribute('aria-current',String(official?chapter===k:samples[k]===row)));
     }
+    paintSignals(j,chapter);
     displayMatch(t,j);
     byId('clock').textContent=stamp(t);
     byId('tracking').textContent=(official?'SENAPRED':'CHV')+' · '+(values?.[4]!=null?'Seguimiento activo':values?'Sin puntos fiables':'Sin detección');

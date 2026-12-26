@@ -100,3 +100,21 @@
 #press-match td small{font-size:10px}
 #press-match td:first-child{max-width:76px}
 }
+#press-gaze{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.press-sense{border-bottom:1px solid var(--border);padding:14px 16px;font-size:13px}
+.gaze-controls,.sound-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.press-sense strong{margin-right:auto}
+.gaze-controls button{border-radius:5px;border:1px solid var(--border);padding:8px 12px;font-weight:700;min-height:40px}
+.gaze-controls button[aria-pressed=true]{background:var(--mint);color:#092429}
+#press-guide{margin:12px 0}
+#press-direction,#press-sound summary,.sound-row span{color:var(--mint);font-weight:700}
+.press-sense p{color:var(--muted-foreground);margin:8px 0}
+.sound-row{margin-top:14px;gap:12px;font-variant-numeric:tabular-nums}
+#press-wave{display:block;width:100%;padding:0;overflow:hidden;margin:6px 0;background:#0f1c2b;border-radius:4px}
+#press-wave canvas{display:block;width:100%;height:44px}
+#press-sound summary{cursor:pointer;padding:4px 0}
+#press-acoustic{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:6px}
+#press-acoustic button{display:grid;align-content:start;gap:4px;padding:10px 8px;text-align:left;background:var(--secondary);border-radius:4px}
+#press-acoustic button:hover,#press-acoustic button[aria-current=true]{box-shadow:inset 0 0 0 1px var(--mint)}
+#press-acoustic small{font-size:12px;color:var(--muted-foreground)}
+@media(max-width:570px){.press-sense{padding:12px}.gaze-controls strong{width:100%}.gaze-controls button{padding:8px 4px;flex:1 0 auto;font-size:12px}.sound-row strong{width:100%}}
