@@ -290,6 +290,93 @@
       'La estimación de la pregunta combina 22 segundos de ambas cámaras y tiene confianza muy baja. Las otras cifras usan ocho segundos de SENAPRED y tienen confianza baja. Elige una etapa para revisar su candidato o el primer tramo disponible. Los tiempos son los de SENAPRED.':
       'Tiempos del recorte de CHV. La pregunta comienza antes de que se vea el grupo. Selecciona B para consultar el tramo previo de SENAPRED.';
   }
+  const cuts=[
+    ['A','Intervención previa','19:50',224,62],
+    ['B0','Intervención previa','14:03',202,54],
+    ['B1','Inicio de respuesta','28:11',210,73],
+    ['B2','Final de respuesta','28:18',184,54],
+    ['C','Después de la respuesta','28:29',128,53],
+    ['D','Antes · primera parte','26:50',193,66],
+    ['D2','Antes · segunda parte','27:18',169,65]
+  ];
+  const voice=byId('solo');
+  voice.onplay=()=>player.pause();
+  player.addEventListener('play',()=>voice.pause());
+  function gazeSummary(start,end){
+    const sen=window.pressSignals.sen.gaze.slice(Math.round(start*10),Math.round(end*10));
+    const chv=start>=40&&end<=97?window.pressSignals.chv.gaze.slice(Math.round((start-40)*10),Math.round((end-40)*10)):[];
+    const count=frames=>frames.filter(frame=>frame[person]?.[4]).length;
+    const rows=count(chv)>count(sen)?chv:sen;
+    const n=[0,0,0,0,0];
+    for(const frame of rows){
+      const r=frame[person];
+      if(!r?.[4])continue;
+      const [,,x,y]=r;
+      n[Math.hypot(x,y)<10?0:Math.abs(x)>=Math.abs(y)?(x<0?1:2):(y<0?3:4)]++;
+    }
+    const total=n.reduce((s,v)=>s+v,0);
+    const most=Math.max(...n);
+    const dir=['Frontal','Izquierda','Derecha','Arriba','Abajo'][n.indexOf(most)];
+    return [total<rows.length*.25?'Sin señal suficiente':most>total/2?dir:'Variable',Math.round(100*total/rows.length),rows===sen?'SEN':'CHV'];
+  }
+  function voiceSummary(){
+    voice.pause();
+    voice.removeAttribute('src');
+    voice.load();
+    const id=letters[person],clips=cuts.filter(r=>r[0][0]===id);
+    byId('voice-title').textContent=id+' · '+names[person]+' · Voz, pulso y mirada';
+    byId('clip-player').hidden=!clips.length;
+    byId('voice-info').textContent=!clips.length?
+      'Sin intervención individual distinguible en los tramos revisados. Las voces de fondo no se asignan a este perfil.':
+      person===1?'La intervención de las 14:03 pertenece a un momento anterior de la conferencia. En los segundos previos a la pregunta habla D y la pregunta la hace una periodista. Durante la pausa se superponen voces.':
+      'Fragmentos en los que predomina la voz de esta persona en el atril. Los tiempos corresponden a la conferencia de SENAPRED.';
+    const list=byId('clips');
+    list.replaceChildren();
+    function pick(i,play){
+      player.pause();
+      voice.src='./prensa/voz-'+clips[i][0]+'.mp3';
+      voice.setAttribute('aria-label',names[person]+' · '+clips[i][1]);
+      [...list.children].forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+      if(play)voice.play().catch(()=>{});
+    }
+    clips.forEach(([,title,time,hz,cov],i)=>{
+      const b=button('Escuchar '+title+' · '+time,()=>pick(i,true));
+      b.innerHTML='<span>▷ '+title+'</span><b>≈ '+hz+' Hz</b><small>'+time+' · Tono detectable '+cov+' %</small>';
+      list.append(b);
+    });
+    if(clips.length)pick(0,false);
+    const periods=[[0,40.6,'Antes'],[40.6,63,'Pregunta'],[63,80.4,'Pausa'],[80.4,97,'Respuesta'],[97,120,'Después']];
+    const body=byId('joint-rows');
+    body.replaceChildren();
+    periods.forEach(([start,end,label],i)=>{
+      const [dir,coverage,camera]=gazeSummary(start,end);
+      const entry=body.insertRow();
+      const add=(v,note)=>{
+        const cell=entry.insertCell();
+        cell.textContent=v;
+        if(note){const detail=document.createElement('small');detail.textContent=note;cell.append(detail)}
+      };
+      const clock=s=>new Date(Math.round(1610.32+s)*1000).toISOString().slice(14,19);
+      add(label,clock(start)+' a '+clock(end));
+      const spoken=clips.filter(([key])=>(i===0&&key[0]==='D')||(i===3&&/^B[12]$/.test(key))||(i===4&&key==='C'));
+      add(spoken.length?spoken.map(r=>r[3]).join(' / ')+' Hz':'N/D',spoken.length?spoken.length===2?'Dos fragmentos':'Un fragmento':i===2?'Voces mezcladas':i===1?'Pregunta externa':'Sin voz atribuible');
+      const pulses=[];
+      if(i===1&&match()[0].pulse)pulses.push(match()[0].pulse+' · ambas');
+      for(const [rows,offset,cam] of [[data.sen,0,'SEN'],[data.chv,40,'CHV']]){
+        const hits=rows.filter(r=>r.id===id&&r.pulse&&!r.artifact&&r.start+offset>=start&&r.end+offset<=end);
+        if(hits.length)pulses.push(hits.map(r=>r.pulse).join(' / ')+' · '+cam);
+      }
+      add(pulses.length?pulses.join(' | '):'N/D',pulses.length?'Confianza muy baja':'');
+      add(dir,camera+' · '+coverage+' %');
+    });
+    byId('voice-limit').textContent=person===1?
+      'Estrés y nerviosismo indeterminados. Durante la pregunta hay un candidato de pulso, pero no una voz atribuible a B. En la respuesta, el tono cambia entre los dos cortes y las cámaras discrepan sobre el pulso. La intervención anterior no establece su nivel de reposo.':
+      'Estrés y nerviosismo indeterminados. La dirección de la mirada, el pulso estimado y los cambios al hablar pueden tener distintas causas. No hay una medición de referencia que permita asignar un nivel personal.';
+  }
+  byId('to-voice').onclick=()=>{
+    byId('voice-title').focus({preventScroll:true});
+    byId('profile').scrollIntoView({block:'start'});
+  };
   function choose(source,i,t) {
     const changed=source!==official;
     official=source;
@@ -315,6 +402,7 @@
     picker.replaceChildren(new Option('Fuera de los intervalos analizados',''));
     picker.options[0].disabled=true;
     samples.forEach((r,k)=>picker.add(new Option(interval(r)+(r.pulse?' · ≈'+r.pulse+' lpm · baja confianza':''),k)));
+    voiceSummary();
     prepareSignals();
     buildComparison();
     document.getElementById('stageTitle').textContent='Movimiento del rostro · '+letters[i]+' · '+names[i];
@@ -405,7 +493,7 @@
     else if (!location.hash) document.querySelector('[data-tab="map"]').click();
   }
   document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
-    if (btn !== videoTab) player.pause();
+    if (btn !== videoTab) {player.pause();voice.pause()}
     if (btn === videoTab || location.hash === '#video') {
       history.replaceState(null, '', location.pathname + location.search + (btn === videoTab ? '#video' : ''));
     }

@@ -157,12 +157,12 @@ header>div:last-child{flex-wrap:wrap;gap:5px}
 header button{padding:6px 9px}
 }
 @media(max-width:370px){#mapTools>div:last-child{grid-template-columns:1fr 1fr 36px 48px 36px}#shortControls{padding:7px}#shortControls>div:first-child{gap:4px}#shortControls button{padding-inline:6px}}
-</style><link rel="stylesheet" href="./prensa/video.css?v=5"><link rel="stylesheet" href="./cuenca.css?v=4">
+</style><link rel="stylesheet" href="./prensa/video.css?v=6"><link rel="stylesheet" href="./cuenca.css?v=4">
   <link rel="icon" href="./prensa/rio.svg" type="image/svg+xml">
   <link rel="canonical" href="https://valoraweb.cl/webcreadas/mapocho/">
   <script defer src="./prensa/datos.js"></script>
   <script defer src="./prensa/cruce.js"></script>
-  <script defer src="./prensa/etapas.js"></script><script defer src="./prensa/senales.js?v=1"></script><script defer src="./prensa/video.js?v=5"></script>
+  <script defer src="./prensa/etapas.js"></script><script defer src="./prensa/senales.js?v=1"></script><script defer src="./prensa/video.js?v=6"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-4">
@@ -269,9 +269,25 @@ header button{padding:6px 9px}
           <div class="press-motion">Movimiento de cabeza · 2 s <b id="press-movement"></b></div>
           <div id="press-reading"><div><b>Pulso de esta toma</b><strong id="press-pulse"></strong></div><p id="press-quality"></p><p id="press-joint" hidden></p></div>
           <div id="press-traces"></div>
-          <button type="button" class="toStages">Ver movimiento por etapa ↓</button><p class="press-help">Selecciona una curva para ir al instante correspondiente. Los huecos indican falta de datos.</p>
+          <button type="button" id="press-to-voice" class="toVoice">Comparar voz, pulso y mirada ↓</button><button type="button" class="toStages">Ver movimiento por etapa ↓</button><p class="press-help">Selecciona una curva para ir al instante correspondiente. Los huecos indican falta de datos.</p>
         </aside>
       </div>
+      <section class="press-periods" id="press-profile" aria-labelledby="press-voice-title">
+        <p class="press-label">CONFERENCIA · ANÁLISIS POR PERSONA</p>
+        <h3 id="press-voice-title" tabindex="-1"></h3>
+        <p id="press-voice-info"></p>
+        <div id="press-clip-player" hidden>
+          <div id="press-clips"></div>
+          <audio controls preload="metadata" id="press-solo"></audio>
+        </div>
+        <p id="press-voice-limit"></p>
+        <div class="press-table"><table><thead><tr><th>Etapa</th><th>Tono</th><th>Pulso · lpm</th><th>Mirada</th></tr></thead><tbody id="press-joint-rows"></tbody></table></div>
+        <details><summary>Cómo se compararon las señales</summary>
+          <p>Se seleccionaron turnos de habla por el audio y la imagen del atril. Los cortes tienen reducción de ruido y volumen ajustado. Pueden quedar sonidos de otras personas. El tono es la mediana de la frecuencia fundamental que detectó Praat en el audio original de cada corte.</p>
+          <p>Las filas agrupan observaciones de una misma etapa. Cada señal puede cubrir segundos distintos. El pulso muestra candidatos de ventanas completas de SENAPRED (SEN), CHV o ambas cámaras. Las barras y los valores por intervalo están más abajo.</p>
+          <p>La mirada se resume según la dirección en pantalla que supera la mitad de las observaciones con señal ocular. El porcentaje indica la cobertura ocular de la cámara con más intervalos válidos en cada etapa. Se omiten las estimaciones basadas solo en la cabeza. Con menos del 25 % de cobertura se oculta la dirección. Son criterios de presentación. N/D indica que falta una estimación.</p>
+        </details>
+      </section>
       <section class="stages" aria-labelledby="stageTitle">
         <div class="stageTop"><div><p class="press-label">SENAPRED · CONFIANZA BAJA</p>
         <h3 id="stageTitle" tabindex="-1" aria-live="polite"></h3></div>
