@@ -138,3 +138,11 @@
 .screen-choice{display:flex;align-items:center;gap:8px;min-height:40px;margin-top:4px}
 #press-present{width:17px;height:17px;accent-color:var(--mint)}
 @media(max-width:540px){#press-screen{font-size:10px;padding:5px 7px;bottom:22%;max-width:94%}}
+.eye-check{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,1.1fr);gap:16px;align-items:center}
+#press-eyes{width:100%;display:block;border-radius:6px;background:#0f1c2b;border:1px solid var(--border)}
+.eye-check label{display:flex;align-items:center;gap:6px;margin:9px 0;cursor:pointer}
+#press-iris-check{accent-color:var(--mint);width:16px;height:16px}
+.eye-check button{background:var(--secondary);border:1px solid var(--border);border-radius:4px;min-height:38px;min-width:80px;font-weight:700}
+.eye-check button:hover{border-color:var(--mint)}
+#press-guide summary{cursor:pointer;color:var(--mint)}
+@media(max-width:630px){.eye-check{grid-template-columns:1fr;gap:10px}}

@@ -157,12 +157,12 @@ header>div:last-child{flex-wrap:wrap;gap:5px}
 header button{padding:6px 9px}
 }
 @media(max-width:370px){#mapTools>div:last-child{grid-template-columns:1fr 1fr 36px 48px 36px}#shortControls{padding:7px}#shortControls>div:first-child{gap:4px}#shortControls button{padding-inline:6px}}
-</style><link rel="stylesheet" href="./prensa/video.css?v=7"><link rel="stylesheet" href="./cuenca.css?v=4">
+</style><link rel="stylesheet" href="./prensa/video.css?v=8"><link rel="stylesheet" href="./cuenca.css?v=4">
   <link rel="icon" href="./prensa/rio.svg" type="image/svg+xml">
   <link rel="canonical" href="https://valoraweb.cl/webcreadas/mapocho/">
   <script defer src="./prensa/datos.js"></script>
   <script defer src="./prensa/cruce.js"></script>
-  <script defer src="./prensa/etapas.js"></script><script defer src="./prensa/senales.js?v=1"></script><script defer src="./prensa/video.js?v=7"></script>
+  <script defer src="./prensa/etapas.js"></script><script defer src="./prensa/senales.js?v=2"></script><script defer src="./prensa/video.js?v=8"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-4">
@@ -250,9 +250,21 @@ header button{padding:6px 9px}
               </div>
               <label class="screen-choice"><input type="checkbox" id="press-present"> Mostrar datos sobre el video</label>
               <div id="press-guide" hidden>
-                <b id="press-direction"></b>
-                <p>La línea parte de los ojos y termina en el borde del video. El punto marca por dónde sale la proyección. La distancia y el objeto que mira la persona no se pueden determinar con estas imágenes.</p>
-                <p>Turquesa para la selección y ámbar para el resto. Línea continua con señal ocular y discontinua si solo se estima el giro de cabeza. Un círculo indica orientación frontal. Confianza baja. Para consultar el perfil de otra persona desde SENAPRED, su foto abre la toma de CHV.</p>
+                <div class="eye-check">
+                  <canvas width="540" height="176" id="press-eyes" aria-label="Ampliación de los ojos del perfil seleccionado"></canvas>
+                  <div>
+                    <b id="press-direction"></b>
+                    <label><input type="checkbox" id="press-iris-check" checked> Marcar centros estimados del iris</label>
+                    <div><button type="button" id="press-prev-eye" aria-label="Retroceder una décima de segundo">−0,1 s</button>
+                    <button type="button" id="press-next-eye" aria-label="Avanzar una décima de segundo">+0,1 s</button></div>
+                  </div>
+                </div>
+                <p>La línea turquesa corresponde al perfil seleccionado. Las líneas ámbar muestran al resto. Un círculo indica que no hay un desvío claro. Sin una lectura de ambos ojos se oculta la línea.</p>
+                <details><summary>Cómo comprobar la mirada</summary>
+                  <p>Pausa el video y desactiva las marcas para comparar la posición del iris con la imagen ampliada. Los botones permiten avanzar y retroceder de a una décima de segundo.</p>
+                  <p>Se estima la dirección a partir de ambos iris, los párpados, las esquinas de los ojos y la postura de la cabeza. Las muestras se toman cada 0,1 s en CHV y en el perfil B de SENAPRED, y cada 0,2 s en los demás perfiles de SENAPRED. Se interpolan muestras próximas.</p>
+                  <p>Confianza baja. El punto del borde indica la proyección en pantalla. El video no permite determinar la distancia ni el objeto observado. Los movimientos rápidos o pequeños pueden pasar inadvertidos.</p>
+                </details>
               </div>
               <div class="sound-row"><strong>Audio de la toma</strong><span id="press-hz"></span><span id="press-db"></span></div>
               <button type="button" id="press-wave" aria-label="Nivel de audio. Pulsa en la gráfica para ir a un instante"><canvas width="1200" height="62"></canvas></button>

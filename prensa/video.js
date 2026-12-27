@@ -64,7 +64,7 @@
     mode=btn.dataset.gaze;
     toggles.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
     byId('guide').hidden=mode==='off';
-    paintGaze(lastFrame);
+    paintGaze(presented);
   });
   function selectFace(i){
     if(mode==='off'||!track)return choose(i===1,i);
@@ -74,21 +74,83 @@
     choose(false,i,time>=0&&time<57?time:undefined);
     if(playing)player.play().catch(()=>{});
   }
-  function paintGaze(j){
+  const zoom=byId('eyes').getContext('2d');
+  const overlay=byId('iris-check');
+  let presented=0;
+  function eyeFrame(seconds){
+    // First SENAPRED display PTS is 1001/30000. Frame k in the original
+    // matches frame k-1 of the edit, so the two offsets cancel in mediaTime.
+    const sample=Math.max(0,Math.min(directions.length-1,seconds*(official?10000/1001:10)));
+    const i=Math.floor(sample), f=sample-i;
+    return people.map((_,k)=>{
+      const a=directions[i]?.[k], b=directions[i+1]?.[k];
+      const closest=f<.5?a:b;
+      if(!closest?.[4])return null;
+      if(!a||!b||Math.hypot(a[0]-b[0],a[1]-b[1])>24)return closest;
+      const blend=Math.hypot(a[2]-b[2],a[3]-b[3])<28&&
+        Math.hypot(a[2],a[3])>=10&&Math.hypot(b[2],b[3])>=10;
+      return closest.map((n,k)=>!blend&&(k===2||k===3)?n:a[k]+f*(b[k]-a[k]));
+    });
+  }
+  function magnify(r){
+    const w=zoom.canvas.width,h=zoom.canvas.height;
+    zoom.clearRect(0,0,w,h);
+    const face=track[Math.round(presented*(official?10000/1001:10))];
+    if(player.readyState<2||(!r&&!face)){
+      zoom.fillStyle='#b9ccdc';
+      zoom.font='24px sans-serif';
+      zoom.textAlign='center';
+      zoom.fillText('Sin lectura de ambos ojos',w/2,h/2+8);
+      return;
+    }
+    const [x,y,,,,lx,ly,rx,ry]=r||[face[0],face[1]-face[3]*.12];
+    const span=r?Math.max(54,Math.hypot(rx-lx,ry-ly)*1.98):face[2]*1.18;
+    const s=w/span;
+    const left=x-span/2,top=y-h/(2*s);
+    const sx=player.videoWidth/1920,sy=player.videoHeight/1080;
+    zoom.drawImage(player,left*sx,top*sy,span*sx,h/s*sy,0,0,w,h);
+    if(!r||!overlay.checked)return;
+    for(const [ix,iy] of [[lx,ly],[rx,ry]]){
+      zoom.beginPath();
+      zoom.arc((ix-left)*s,(iy-top)*s,19,0,Math.PI*2);
+      zoom.lineWidth=6;zoom.strokeStyle='#08101bbc';zoom.stroke();
+      zoom.lineWidth=3;zoom.strokeStyle='#65ffde';zoom.stroke();
+    }
+  }
+  function presentEyes(time){
+    presented=time;
+    if(mode!=='off'&&track)paintGaze(time);
+  }
+  if(player.requestVideoFrameCallback){
+    const onFrame=(_,meta)=>{
+      player.requestVideoFrameCallback(onFrame);
+      if(!player.seeking)presentEyes(meta.mediaTime);
+    };
+    player.requestVideoFrameCallback(onFrame);
+  }
+  overlay.onchange=()=>paintGaze(presented);
+  for(const [id,step] of [['prev-eye',-.1],['next-eye',.1]]){
+    byId(id).onclick=()=>{
+      player.pause();
+      go(Math.min(track.length/10-.04,Math.max(0,player.currentTime+step)));
+    };
+  }
+  function paintGaze(time){
     gaze.clearRect(0,0,1920,1080);
     if(mode==='off')return;
     let count=0,summary='Sin señal en este instante';
-    const frame=directions[j]||[];
+    const frame=eyeFrame(time);
+    magnify(frame[person]);
     for(const k of [...people.keys()].filter(k=>k!==person).concat(person)){
       const selected=k===person;
       const r=frame[k];
-      if(!r||(!selected&&mode==='one'))continue;
+      if(!r?.[4]||(!selected&&mode==='one'))continue;
       count++;
-      const [x,y,dx,dy,eye]=r;
+      const [x,y,dx,dy]=r;
       const size=Math.hypot(dx,dy);
       const angle=Math.atan2(dy,dx);
-      const label=size<10?'Frontal':[ 'Derecha','Abajo a la derecha','Abajo','Abajo a la izquierda','Izquierda','Arriba a la izquierda','Arriba','Arriba a la derecha' ][(Math.round(angle*4/Math.PI)+8)%8];
-      if(selected)summary=label+' · '+(eye?'ojos y cabeza':'solo cabeza');
+      const label=size<10?'Sin desvío claro':[ 'Derecha','Abajo a la derecha','Abajo','Abajo a la izquierda','Izquierda','Arriba a la izquierda','Arriba','Arriba a la derecha' ][(Math.round(angle*4/Math.PI)+8)%8];
+      if(selected)summary=label+' · estimación ocular';
       gaze.save();
       gaze.translate(x,y);
       gaze.rotate(angle);
@@ -103,12 +165,12 @@
         const color=edge?'#08101bd9':selected?'#65ffde':'#ffd271';
         gaze.strokeStyle=gaze.fillStyle=color;
         gaze.lineWidth=scale*((selected?4:2.5)+(edge?3:0));
-        gaze.setLineDash(eye?[]:[13,12]);
+
         gaze.beginPath();
         if(size<10)gaze.arc(0,0,22,0,2*Math.PI);
         else{gaze.moveTo(0,0);gaze.lineTo(length,0)}
         gaze.stroke();
-        gaze.setLineDash([]);
+
         if(size>=10){
           gaze.beginPath();gaze.arc(length,0,scale*((selected?12:9)+(edge?3:0)),0,2*Math.PI);gaze.fill();
         }
@@ -157,7 +219,7 @@
     go(e.detail?Math.max(0,Math.min(.999,(e.clientX-rect.left)/rect.width))*track.length/10:0);
   };
   function paintSignals(j,chapter){
-    paintGaze(j);
+
     const [hz,db]=audioRows[j]||[];
     byId('hz').textContent=hz?'Tono ≈ '+hz+' Hz':'Tono N/D';
     byId('db').textContent=db==null?'Nivel N/D':db+' dBFS';
@@ -320,7 +382,7 @@
     }
     const total=n.reduce((s,v)=>s+v,0);
     const most=Math.max(...n);
-    const dir=['Frontal','Izquierda','Derecha','Arriba','Abajo'][n.indexOf(most)];
+    const dir=['Sin desvío claro','Izquierda','Derecha','Arriba','Abajo'][n.indexOf(most)];
     return [total<rows.length*.25?'Sin señal suficiente':most>total/2?dir:'Variable',Math.round(100*total/rows.length),rows===sen?'SEN':'CHV'];
   }
   function voiceSummary(){
@@ -464,6 +526,7 @@
   function render(t,force=false) {
     if (!track) return;
     const j=Math.min(track.length-1,Math.floor(t*10+.0001));
+    if(!player.requestVideoFrameCallback||force)presentEyes(t);
     if (lastFrame===j&&!force) return;
     lastFrame=j;
     const values=track[j],chapter=phase(t);
