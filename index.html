@@ -157,12 +157,12 @@ header>div:last-child{flex-wrap:wrap;gap:5px}
 header button{padding:6px 9px}
 }
 @media(max-width:370px){#mapTools>div:last-child{grid-template-columns:1fr 1fr 36px 48px 36px}#shortControls{padding:7px}#shortControls>div:first-child{gap:4px}#shortControls button{padding-inline:6px}}
-</style><link rel="stylesheet" href="./prensa/video.css?v=8"><link rel="stylesheet" href="./cuenca.css?v=4">
+</style><link rel="stylesheet" href="./prensa/video.css?v=9"><link rel="stylesheet" href="./cuenca.css?v=4">
   <link rel="icon" href="./prensa/rio.svg" type="image/svg+xml">
   <link rel="canonical" href="https://valoraweb.cl/webcreadas/mapocho/">
   <script defer src="./prensa/datos.js"></script>
   <script defer src="./prensa/cruce.js"></script>
-  <script defer src="./prensa/etapas.js"></script><script defer src="./prensa/senales.js?v=2"></script><script defer src="./prensa/video.js?v=8"></script>
+  <script defer src="./prensa/etapas.js"></script><script defer src="./prensa/senales.js?v=2"></script><script defer src="./prensa/video.js?v=9"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-4">
@@ -235,6 +235,7 @@ header button{padding:6px 9px}
             <video id="press-video" controls playsinline preload="none" poster="./prensa/portada.jpg" aria-label="Conferencia de prensa del 20 de diciembre"></video>
             <canvas id="press-gaze" width="1920" height="1080" aria-hidden="true"></canvas>
             <div id="press-boxes"></div>
+            <span id="press-turn-badge" hidden></span>
             <div id="press-screen" hidden>
               <strong id="press-screen-name"></strong>
               <div id="press-screen-data"></div>
@@ -246,8 +247,18 @@ header button{padding:6px 9px}
                 <strong>Mirada</strong>
                 <button type="button" data-gaze="off" aria-pressed="true">Desactivada</button>
                 <button type="button" data-gaze="one" aria-pressed="false">Solo selección</button>
-                <button type="button" data-gaze="all" aria-pressed="false">Todas</button>
+                <button type="button" id="press-turn-all" data-gaze="all" aria-pressed="false">Todas</button>
               </div>
+              <section class="turn-panel">
+                <label class="screen-choice"><input type="checkbox" id="press-turns"> Estimar hacia quién giran durante la pausa</label>
+                <p>Selecciona un giro para pausar en la toma que mejor lo muestra.</p>
+                <div id="press-turn-links"></div>
+                <div id="press-turn-report" hidden>
+                  <strong id="press-turn-pairs"></strong>
+                  <p id="press-turn-detail"></p>
+                  <p>El punto lleno indica el origen y el aro, un posible destinatario. Las líneas discontinuas representan giros de cabeza anotados al comparar las dos cámaras. Confianza baja. No confirman contacto visual.</p>
+                </div>
+              </section>
               <label class="screen-choice"><input type="checkbox" id="press-present"> Mostrar datos sobre el video</label>
               <div id="press-guide" hidden>
                 <div class="eye-check">
@@ -259,7 +270,7 @@ header button{padding:6px 9px}
                     <button type="button" id="press-next-eye" aria-label="Avanzar una décima de segundo">+0,1 s</button></div>
                   </div>
                 </div>
-                <p>La línea turquesa corresponde al perfil seleccionado. Las líneas ámbar muestran al resto. Un círculo indica que no hay un desvío claro. Sin una lectura de ambos ojos se oculta la línea.</p>
+                <p id="press-eye-key">La línea turquesa corresponde al perfil seleccionado. Las líneas ámbar muestran al resto. Un círculo indica que no hay un desvío claro. Sin una lectura de ambos ojos se oculta la línea.</p>
                 <details><summary>Cómo comprobar la mirada</summary>
                   <p>Pausa el video y desactiva las marcas para comparar la posición del iris con la imagen ampliada. Los botones permiten avanzar y retroceder de a una décima de segundo.</p>
                   <p>Se estima la dirección a partir de ambos iris, los párpados, las esquinas de los ojos y la postura de la cabeza. Las muestras se toman cada 0,1 s en CHV y en el perfil B de SENAPRED, y cada 0,2 s en los demás perfiles de SENAPRED. Se interpolan muestras próximas.</p>
