@@ -58,17 +58,17 @@
   const wave=byId('wave').firstElementChild.getContext('2d');
   const base=document.createElement('canvas');
   base.width=1200;base.height=62;
-  let mode='off', audioRows=[], directions=[];
+  let mode='pause', audioRows=[], directions=[];
   const toggles=[...document.querySelectorAll('[data-gaze]')];
   toggles.forEach(btn=>btn.onclick=()=>{
     mode=btn.dataset.gaze;
-    if(mode==='off')turns.checked=false;
+    if(mode==='off'||mode==='pause')turns.checked=mode==='pause';
     toggles.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
     byId('guide').hidden=mode==='off';
     paintGaze(presented);
   });
   function selectFace(i){
-    if(mode==='off'||!track)return choose(i===1,i);
+    if(mode==='off'||!track||(mode==='pause'&&phase(player.currentTime)!==2))return choose(i===1,i);
     const playing=!player.paused;
     const time=player.currentTime-(official?40:0);
     if(official&&i===1)return;
@@ -141,30 +141,37 @@
   const turns=byId('turns');
   const turnPositions={
     sen:{
-      A:[[24,90,67],[26,99,65],[28,96,65],[31,100,65],[34,106,67],[36,100,67],[37,117,68],[38,128,68],[39.5,131,68]],
-      B:[[24,205,51],[24.5,205,53],[25,208,50],[25.5,225,53],[26,252,46],[27,265,45],[27.5,255,49],[28,263,43],[28.5,258,45],[29,232,46],[30,228,47],[31,218,48],[32,212,49],[33,215,47],[34.5,224,44],[36,217,46],[39,220,47],[39.5,211,50]],
-      C:[[31.5,260,62],[32.5,262,60],[33,256,61],[33.7,253,61]],
-      D:[[24,385,70],[25,398,70],[26,405,69],[26.5,405,67],[27,384,69],[27.5,378,68],[28,398,70],[28.5,413,69],[29,417,67],[30,396,68],[31,409,71],[32,401,71],[33,390,70],[34,388,70],[35,380,70],[37,375,72],[39,377,68],[39.5,382,69]],
-      F:[[24,501,43],[25,494,43],[26.5,491,43],[28,487,43],[29.5,483,45],[30,486,47],[30.5,500,45],[31,511,46],[32,508,44],[32.5,497,42],[33,491,44],[35,490,44],[37,484,45],[39.5,503,43]],
+      A:[[24,90,67],[26,99,65],[27.5,105,65],[28,105,65],[28.5,101,65],[31,100,65],[34,106,67],[36,100,67],[37,117,68],[38,128,68],[39.5,131,68],[40.4,110,67]],
+      B:[[23,205,51],[24,205,51],[24.5,205,53],[25,208,50],[25.5,225,53],[26,252,46],[27,265,45],[27.5,249,50],[27.75,245,51],[28,245,51],[28.2,248,50],[28.5,258,45],[29,232,46],[30,228,47],[31,218,48],[32,212,49],[33,215,47],[34.5,224,44],[36,217,46],[39,220,47],[39.5,211,50],[40,230,45],[40.4,265,46]],
+      C:[[31.5,260,62],[32.5,262,60],[33,256,61],[33.7,253,61],[33.95,249,61]],
+      D:[[23.65,368,70],[24,385,70],[25,398,70],[26,405,69],[26.5,405,67],[27,384,69],[27.5,369,68],[28,382,67],[28.5,413,69],[29,417,67],[30,396,68],[31,409,71],[32,401,71],[33,390,70],[34,388,70],[35,380,70],[37,375,72],[39,377,68],[39.5,382,69],[40.4,410,66]],
+      F:[[24,501,43],[25,494,43],[26.5,491,43],[27.5,476,46],[28,476,46],[28.5,476,46],[29.5,483,45],[30,486,47],[30.5,500,45],[31,511,46],[32,508,44],[32.5,497,42],[33,491,44],[35,490,44],[37,484,45],[39.5,503,43]],
       J:[[30.4,575,44],[31.1,566,46],[32.3,563,46]]
     },
     chv:{
-      A:[[24,50,64],[25,55,65],[26,58,66],[27,68,67],[27.5,81,68],[28,82,68],[29,89,68],[30,104,67],[31,96,68],[32,112,68],[33,119,67],[34,129,65],[35,140,64],[36,118,64],[37,139,60],[38,163,65],[39.4,164,66]],
-      B:[[24,198,47],[24.5,198,48],[25,198,46],[25.5,209,46],[26,234,43],[27,255,43],[27.5,257,42],[28,280,39],[28.5,276,39],[29,261,41],[30,270,39],[31,263,40],[32,264,39],[33,282,37],[34,285,36],[35,291,35],[36,279,34],[37,282,37],[38,286,36],[39.5,272,35]],
+      A:[[24,50,64],[25,55,65],[26,58,66],[27,68,67],[27.5,89,65],[28,97,65],[29,89,68],[30,104,67],[31,96,68],[32,112,68],[33,119,67],[34,129,65],[35,140,64],[36,118,64],[37,139,60],[38,163,65],[39.4,164,66],[40.4,172,65]],
+      B:[[23,198,47],[24,198,47],[24.5,198,48],[25,198,46],[25.5,209,46],[26,234,43],[27,255,43],[27.5,249,41],[28,258,37],[28.5,276,39],[29,261,41],[30,270,39],[31,263,40],[32,264,39],[33,282,37],[34,285,36],[35,291,35],[36,279,34],[37,282,37],[38,286,36],[39.5,272,35],[40,279,39],[40.4,318,40]],
       C:[[30,359,55],[31,368,56],[32,385,54],[33,384,55],[34,363,54],[35,354,53],[36,352,52],[37,363,51],[38,366,55],[39.5,364,52]],
-      D:[[24,386,62],[25,405,62],[26,415,64],[26.5,417,65],[27,405,64],[27.5,416,64],[28,448,61],[28.5,466,59],[29,488,58],[29.5,504,60],[30,493,60],[30.5,502,60],[31,525,60],[32,542,64],[33,538,62],[34,536,61],[35,546,63],[36,536,64],[37,541,64],[38,551,62],[39.5,571,58]],
+      D:[[23.65,365,64],[24,386,62],[25,405,62],[26,415,64],[26.5,417,65],[27,405,64],[27.5,416,64],[28,448,61],[28.5,466,59],[29,488,58],[29.5,504,60],[30,493,60],[30.5,502,60],[31,525,60],[32,542,64],[33,538,62],[34,536,61],[35,546,63],[36,536,64],[37,541,64],[38,551,62],[39.5,571,58],[40.4,595,61]],
       F:[[24,494,34],[25,486,34],[26,482,34],[27,495,35],[28,543,33],[29,536,35],[29.5,556,32],[30,577,34]]
     }
   };
   // A pair denotes a possible orientation, not an observed fixation.
   const scenes=[
-    [24.45,26.13,['BD','DB','AB'],'B y D giran uno hacia el otro. A se orienta hacia el centro.'],
-    [26.28,26.92,['DF','FD','BF'],'D gira hacia el lado de F. B también se orienta hacia ese sector.'],
-    [27.68,28.18,['BA','AB'],'B gira a la izquierda, hacia el sector de A. I también está en esa dirección, en segunda fila.'],
-    [28.7,29.98,['BF','FB','AB'],'B gira hacia el sector de F. D está cerca de esa misma dirección.'],
-    [30.85,32.22,['FJ','JF','DB','BD'],'F gira hacia el hombre con gafas del extremo derecho. B y D se orientan hacia el centro.'],
-    [32.32,33.65,['DC','CD','AB'],'D se vuelve hacia el sector de C y hace un gesto con la mano. B comienza a girar hacia atrás.'],
-    [33.95,39.25,['BC','CB','AB','DC'],'B se vuelve hacia la fila posterior, donde está C. A y D se orientan hacia esa zona.']
+    [23,23.75,[],'Termina la pregunta. Aún no hay un giro claro hacia otra persona.'],
+    [23.75,24.5,['DB'],'D gira hacia el sector de B.'],
+    [24.5,26.18,['BD','DB','AB'],'B y D giran uno hacia el otro. A se orienta hacia el centro.'],
+    [26.18,27.03,['DF','FD','BF','AB'],'D gira hacia el lado de F. B también se orienta hacia ese sector.'],
+    [27.03,27.5,['FB','AB','DB'],'D vuelve hacia el centro. B empieza a cambiar de orientación.'],
+    [27.5,28.27,['BA','AB','DB','FB'],'B gira a la izquierda, hacia el sector de A. I también está en esa dirección, en segunda fila. D y F se orientan hacia el centro.'],
+    [28.27,28.63,['AB','FB'],'B vuelve al frente mientras A y F siguen orientados hacia el centro.'],
+    [28.63,30.05,['BF','FB','AB'],'B gira hacia el sector de F. D está cerca de esa misma dirección.'],
+    [30.05,30.85,['AB','BF'],'F cambia de lado. A sigue orientada hacia B.'],
+    [30.85,32.25,['FJ','JF','DB','BD'],'F gira hacia el hombre con gafas del extremo derecho. B y D se orientan hacia el centro.'],
+    [32.25,33.95,['DC','CD','AB'],'D se vuelve hacia el sector de C y hace un gesto con la mano. B comienza a girar hacia atrás.'],
+    [33.95,39.25,['BC','CB','AB','DC'],'B se vuelve hacia la fila posterior, donde está C. A y D se orientan hacia esa zona.'],
+    [39.25,39.8,['AB','DB'],'B se vuelve hacia el frente y se acerca al atril. A y D siguen orientados hacia esa zona.'],
+    [39.8,40.4,['AB'],'A sigue orientada hacia el atril mientras B se prepara para responder.']
   ];
   function headAt(id,t){
     const keys=turnPositions[official?'sen':'chv'][id];
@@ -180,8 +187,9 @@
     const id=letters[person];
     const pairs=scene?scene[2].slice():[];
     if(t>=29.25&&t<29.98)pairs.push('DF');
-    const visible=pairs.filter(pair=>mode==='all'||pair[0]===id);
+    const visible=pairs.filter(pair=>mode!=='one'||pair[0]===id);
     const notes=[];
+
     const used=new Set();
     const lines=[];
     for(const pair of visible){
@@ -223,15 +231,17 @@
     }
     gaze.restore();
     const target=pairs.find(pair=>pair[0]===id)?.[1];
-    const ambiguous=t>=27.68&&t<28.18&&id==='B';
+    const ambiguous=t>=27.5&&t<28.27&&id==='B';
     const msg=ambiguous?'B · Posible giro hacia A o I':target?'Posible orientación de '+id+' hacia '+headName(target):id+' · Sin destinatario claro';
-    const other=scene&&((official&&t>=33.95)||(!official&&t>=30.85&&t<32.22));
+    const other=scene&&((official&&t>=33.95&&t<39.25)||(!official&&t>=30.85&&t<32.25));
     byId('turn-detail').textContent=(scene?scene[3]:'Giro en transición o sin destinatario claro.')+(other?(official?' C está oculto en esta toma. Revisa CHV.':' El hombre con gafas queda fuera del encuadre. Revisa SENAPRED.'):'');
     byId('turn-pairs').textContent=notes.length?notes.join('   ·   '):'Sin conexión visible en esta toma';
     byId('direction').textContent=msg;
     byId('turn-badge').textContent=lines.length?'Giro de cabeza · Hipótesis':'Sin conexión clara en esta toma';
+    return lines.length;
   }
   turns.onchange=()=>{
+    if(!turns.checked&&mode==='pause'){toggles.find(b=>b.dataset.gaze==='off').click();return;}
     if(turns.checked&&(presented-(official?40:0)<23||presented-(official?40:0)>=40.4)){
       inspectTurn(25.5,official);
     }else if(turns.checked&&mode==='off')byId('turn-all').click();
@@ -245,7 +255,7 @@
     else go(sec+(sen?40:0));
     byId('stage').scrollIntoView({block:'nearest'});
   }
-  for(const [seconds,sen,label] of [[25.5,true,'B y D'],[26.5,true,'D y F'],[27.9,false,'B y A'],[29.5,true,'B hacia F'],[31.5,true,'F y gafas'],[32.6,false,'D y C'],[35.5,false,'B y C']]){
+  for(const [seconds,sen,label] of [[25.5,true,'B y D'],[26.5,true,'D y F'],[27.9,false,'B y A'],[29.5,true,'B hacia F'],[31.5,true,'F y gafas'],[32.6,false,'D y C'],[35.5,false,'B y C'],[27.94,true,'1:07,94 · B y A']]){
     const b=button('Revisar '+label+' en '+(sen?'SENAPRED':'CHV'),()=>inspectTurn(seconds,sen));
     b.textContent=label;
     byId('turn-links').append(b);
@@ -256,11 +266,12 @@
     const heads=mode!=='off'&&turns.checked&&sec>=23&&sec<40.4;
     byId('turn-report').hidden=byId('turn-badge').hidden=!heads;
     byId('eye-key').hidden=heads;
-    if(mode==='off')return;
+    byId('guide').hidden=mode==='off'||(mode==='pause'&&!heads);
+    if(byId('guide').hidden)return;
     let count=0,summary='Sin señal en este instante';
     const frame=eyeFrame(time);
     magnify(frame[person]);
-    if(heads)return headLines(sec);
+    if(heads&&headLines(sec))return;
     for(const k of [...people.keys()].filter(k=>k!==person).concat(person)){
       const selected=k===person;
       const r=frame[k];
@@ -297,14 +308,15 @@
         gaze.beginPath();gaze.arc(0,0,(selected?7:5)+(edge?2:0),0,2*Math.PI);gaze.fill();
       }
       gaze.restore();
-      if(official&&mode==='all'&&!selected){
+      if(official&&mode!=='one'&&!selected){
         gaze.font='bold '+Math.round(26*scale)+'px monospace';
         gaze.textAlign='center';
         gaze.lineWidth=6;gaze.strokeStyle='#08101b';gaze.fillStyle='#ffd271';
         gaze.strokeText(letters[k],x,y-51);gaze.fillText(letters[k],x,y-51);
       }
     }
-    byId('direction').textContent=letters[person]+' · '+summary+(mode==='all'?' · '+count+' de 9 con señal':'');
+    if(heads&&count)byId('turn-badge').textContent='Solo señal ocular · Sin destinatario claro';
+    byId('direction').textContent=letters[person]+' · '+summary+(mode!=='one'?' · '+count+' de 9 con señal':'');
   }
   function prepareSignals(){
     const src=window.pressSignals[official?'sen':'chv'];
@@ -646,7 +658,7 @@
   function render(t,force=false) {
     if (!track) return;
     const j=Math.min(track.length-1,Math.floor(t*10+.0001));
-    if(!player.requestVideoFrameCallback||force)presentEyes(t);
+    if(!player.requestVideoFrameCallback||force||(player.paused&&!player.seeking&&j!==lastFrame))presentEyes(t);
     if (lastFrame===j&&!force) return;
     lastFrame=j;
     const values=track[j],chapter=phase(t);
@@ -688,7 +700,10 @@
   player.addEventListener('timeupdate',()=>render(player.currentTime));
   let timer;
   player.onplay=()=>{clearInterval(timer);timer=setInterval(()=>render(player.currentTime),90)};
-  player.onpause=()=>clearInterval(timer);
+  player.onpause=()=>{
+    clearInterval(timer);
+    if(!player.seeking&&player.readyState>=2)presentEyes(player.currentTime);
+  };
   const videoTab = document.querySelector('[data-tab="video"]');
   videoTab.addEventListener('click',()=>{if (!track) choose(true,1)});
   function openFromUrl() {

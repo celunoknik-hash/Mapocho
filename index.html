@@ -157,12 +157,12 @@ header>div:last-child{flex-wrap:wrap;gap:5px}
 header button{padding:6px 9px}
 }
 @media(max-width:370px){#mapTools>div:last-child{grid-template-columns:1fr 1fr 36px 48px 36px}#shortControls{padding:7px}#shortControls>div:first-child{gap:4px}#shortControls button{padding-inline:6px}}
-</style><link rel="stylesheet" href="./prensa/video.css?v=9"><link rel="stylesheet" href="./cuenca.css?v=4">
+</style><link rel="stylesheet" href="./prensa/video.css?v=10"><link rel="stylesheet" href="./cuenca.css?v=4">
   <link rel="icon" href="./prensa/rio.svg" type="image/svg+xml">
   <link rel="canonical" href="https://valoraweb.cl/webcreadas/mapocho/">
   <script defer src="./prensa/datos.js"></script>
   <script defer src="./prensa/cruce.js"></script>
-  <script defer src="./prensa/etapas.js"></script><script defer src="./prensa/senales.js?v=2"></script><script defer src="./prensa/video.js?v=9"></script>
+  <script defer src="./prensa/etapas.js"></script><script defer src="./prensa/senales.js?v=2"></script><script defer src="./prensa/video.js?v=10"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-4">
@@ -245,18 +245,19 @@ header button{padding:6px 9px}
           <div class="press-sense">
               <div class="gaze-controls" role="group" aria-label="Mostrar mirada">
                 <strong>Mirada</strong>
-                <button type="button" data-gaze="off" aria-pressed="true">Desactivada</button>
+                <button type="button" data-gaze="off" aria-pressed="false">Desactivada</button>
+                <button type="button" data-gaze="pause" aria-pressed="true">Solo pausa</button>
                 <button type="button" data-gaze="one" aria-pressed="false">Solo selección</button>
                 <button type="button" id="press-turn-all" data-gaze="all" aria-pressed="false">Todas</button>
               </div>
               <section class="turn-panel">
-                <label class="screen-choice"><input type="checkbox" id="press-turns"> Estimar hacia quién giran durante la pausa</label>
-                <p>Selecciona un giro para pausar en la toma que mejor lo muestra.</p>
+                <label class="screen-choice"><input type="checkbox" id="press-turns" checked> Estimar hacia quién giran durante la pausa</label>
+                <p>Solo pausa muestra los giros de 1:03 a 1:20 en SENAPRED y de 0:23 a 0:40 en CHV. Elige un momento para detener la imagen.</p>
                 <div id="press-turn-links"></div>
                 <div id="press-turn-report" hidden>
                   <strong id="press-turn-pairs"></strong>
                   <p id="press-turn-detail"></p>
-                  <p>El punto lleno indica el origen y el aro, un posible destinatario. Las líneas discontinuas representan giros de cabeza anotados al comparar las dos cámaras. Confianza baja. No confirman contacto visual.</p>
+                  <p>El punto lleno indica el origen y el aro, un posible destinatario. Si no hay un giro claro, solo se proyectan las lecturas oculares disponibles con líneas continuas. Las líneas discontinuas representan giros de cabeza anotados al comparar las dos cámaras. Confianza baja. No confirman contacto visual.</p>
                 </div>
               </section>
               <label class="screen-choice"><input type="checkbox" id="press-present"> Mostrar datos sobre el video</label>

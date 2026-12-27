@@ -156,3 +156,5 @@
 #press-turn-pairs{font-size:15px;color:#ffda88}
 #press-turn-badge{position:absolute;bottom:20%;right:2%;background:#091526ee;color:#ffda88;font-size:12px;border-radius:5px;padding:4px 8px;pointer-events:none}
 @media(max-width:680px){#press-turn-badge{bottom:42%;font-size:10px}}
+@media(max-width:570px){.gaze-controls{display:grid;grid-template-columns:1fr 1fr}.gaze-controls strong{grid-column:1/-1}}
+#press-turn-links button:last-child{background:#16403f;border-color:var(--mint)}
