@@ -92,21 +92,25 @@
       gaze.save();
       gaze.translate(x,y);
       gaze.rotate(angle);
-      const length=Math.min(selected?228:158,65+size*2.1);
+      // Intersect the projected ray with the frame, without assuming a depth.
+      const tx=dx===0?Infinity:((dx>0?gaze.canvas.width:0)-x)/dx;
+      const ty=dy===0?Infinity:((dy>0?gaze.canvas.height:0)-y)/dy;
+      const length=size<10?0:Math.max(0,Math.min(tx,ty)*size);
+      gaze.globalAlpha=selected?1:.72;
       const scale=gaze.canvas.clientWidth<500?1.45:1;
       gaze.lineCap='round';gaze.lineJoin='round';
       for(const edge of [true,false]){
         const color=edge?'#08101bd9':selected?'#65ffde':'#ffd271';
         gaze.strokeStyle=gaze.fillStyle=color;
-        gaze.lineWidth=scale*((selected?6:4)+(edge?5:0));
+        gaze.lineWidth=scale*((selected?4:2.5)+(edge?3:0));
         gaze.setLineDash(eye?[]:[13,12]);
         gaze.beginPath();
         if(size<10)gaze.arc(0,0,22,0,2*Math.PI);
-        else{gaze.moveTo(0,0);gaze.lineTo(length-10,0)}
+        else{gaze.moveTo(0,0);gaze.lineTo(length,0)}
         gaze.stroke();
         gaze.setLineDash([]);
         if(size>=10){
-          gaze.beginPath();gaze.moveTo(length-25,-12);gaze.lineTo(length,0);gaze.lineTo(length-25,12);gaze.stroke();
+          gaze.beginPath();gaze.arc(length,0,scale*((selected?12:9)+(edge?3:0)),0,2*Math.PI);gaze.fill();
         }
         gaze.beginPath();gaze.arc(0,0,(selected?7:5)+(edge?2:0),0,2*Math.PI);gaze.fill();
       }
@@ -442,6 +446,21 @@
     });
     byId('status').textContent=r?'Picos de señal en ciclos por minuto. No equivalen a latidos confirmados.':'Selecciona un intervalo para comparar los cuatro métodos.';
   }
+  byId('present').onchange=()=>{
+    byId('screen').hidden=!byId('present').checked;
+    render(player.currentTime,true);
+  };
+  function presentation(t,chapter,row){
+    const sec=official?t:t+40;
+    const id=letters[person];
+    const clip=[['B1',80.45,84.41],['B2',87.59,96.46],['C',98.5,119.66],['D',0,22.66],['D2',27.88,33.51]]
+      .find(([key,a,b])=>key[0]===id&&sec>=a&&sec<b);
+    const tone=clip?cuts.find(c=>c[0]===clip[0])[3]:null;
+    const joint=match().find(r=>r.pulse&&relative(t)>=r.start&&relative(t)<r.end);
+    const rate=joint?.pulse||(row?.artifact?null:row?.pulse);
+    byId('screen-name').textContent=id+' · '+names[person]+' / '+['Antes','Pregunta','Pausa','Respuesta','Después'][chapter];
+    byId('screen-data').textContent='Pulso '+(rate?'≈ '+rate+' lpm':'N/D')+' · Tono del corte '+(tone?'≈ '+tone+' Hz':'N/D');
+  }
   function render(t,force=false) {
     if (!track) return;
     const j=Math.min(track.length-1,Math.floor(t*10+.0001));
@@ -456,6 +475,7 @@
       showSignal(row);
       Array.from(byId('chapters').children).forEach((btn,k)=>btn.setAttribute('aria-current',String(official?chapter===k:samples[k]===row)));
     }
+    if(!byId("screen").hidden)presentation(t,chapter,row);
     paintSignals(j,chapter);
     displayMatch(t,j);
     byId('clock').textContent=stamp(t);
